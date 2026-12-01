@@ -86,7 +86,8 @@ p{margin:0}
 .rank .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rank .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .rank .n{color:var(--mute);font-size:12px}
-.tip{position:fixed;pointer-events:none;background:#121C3B;color:#F5F3EE;border:1px solid #2A3A6B;border-radius:12px;padding:10px 12px;font-size:13.5px;z-index:20;max-width:300px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.tt{display:grid;grid-template-columns:1fr auto auto;gap:1px 10px;margin:3px 0 2px;font-variant-numeric:tabular-nums}.tt span:nth-child(3n+2),.tt span:nth-child(3n){text-align:right}.tt span:nth-child(3n){opacity:.75}.th{margin-top:8px;font-weight:600;font-size:12px;letter-spacing:.02em;text-transform:uppercase}.tip .th{color:#C2F03A}.detail .th{color:light-dark(#B8460B,#FF9A5C)}.pd{margin-top:6px;opacity:.75;font-size:12px}
+.tip{position:fixed;pointer-events:none;background:#121C3B;color:#F5F3EE;border:1px solid #2A3A6B;border-radius:12px;padding:10px 12px;font-size:13.5px;z-index:20;max-width:340px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .tip b{font-family:Sora,sans-serif;color:#C2F03A}
 .tip em{font-style:normal;color:#FFB27F}
 .scroll{overflow-x:auto}
@@ -266,6 +267,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const $=s=>document.querySelector(s);
 const fmt=n=>n==null||isNaN(n)?'–':Math.round(n).toLocaleString('es-CO');
 const pct=(n,d=1)=>n==null||isNaN(n)?'–':(n*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
+
+/* ---------- cuadros de datos por mesa y por puesto ---------- */
+const sumA=(ms,f)=>ms.reduce((a,x)=>{f(x).forEach((v,i)=>a[i]=(a[i]||0)+(v||0));return a},[]);
+const mesasDe=id=>D.mesas.filter(x=>x.p===id);
+function agg(ms){const g={c:0,s:0,c26:0,p26:0,a:sumA(ms,x=>x.a),k:sumA(ms,x=>x.k)};ms.forEach(x=>{g.c+=x.c||0;g.s+=x.s;g.c26+=x.c26||0;g.p26+=x.p26||0});return g}
+const r100=(a,b)=>b?Math.round(a/b*100):null;
+function cardRows(g,full){
+ const L=D.lab,nk=L.con.length-1,vk=g.k.reduce((a,b)=>a+b,0),pi=L.con.indexOf('Pacto Histórico');
+ let al=L.alc.map((n,i)=>[n,g.a[i]]);if(!full)al=al.slice(0,4);
+ const ko=g.k.map((v,i)=>[L.con[i],v,i]).filter(x=>x[2]!==nk).sort((a,b)=>b[1]-a[1]),pr=ko.findIndex(x=>x[2]===pi)+1;
+ let kl=ko.slice(0,full?8:3);if(!kl.some(x=>x[2]===pi))kl.push(ko[pr-1]);if(full)kl.push([L.con[nk],g.k[nk],nk]);
+ const row=(n,v,b,hl)=>{const st=hl?' style="color:#FF9A5C;font-weight:600"':'';return `<span${st}>${esc(n)}</span><span${st}>${fmt(v)}</span><span>${b&&v!=null?r100(v,b)+' de 100':''}</span>`};
+ return `<div class="th">Inscritos (censo electoral)</div><div class="tt">${row('Territoriales 2023',g.c)}${row('Congreso 2026',g.c26||null)}${row('Presidencia 2026',g.p26||null)}</div>`+
+ `<div class="th">Alcaldía 2023</div><div class="tt">${row('Votaron',g.s,g.c)}${row('No votaron',g.c-g.s,g.c)}${al.map(x=>row(x[0],x[1],g.s)).join('')}</div>`+
+ `<div class="th">Concejo 2023, votos por lista</div><div class="tt">${kl.map(x=>row(x[0]+(x[2]===pi?' ('+pr+'.ª de '+ko.length+' listas)':''),x[1],vk,x[2]===pi)).join('')}</div>`;
+}
+const PEND='<div class="pd">Petro 2022, Senado y Cepeda 2026 y la consulta 2025 (Laura Ahumada) aún no están por mesa: faltan los archivos de resultados de la Registraduría.</div>';
+function mesaTip(x){const p=D.puestos.find(q=>q.id===x.p);return `<b>Mesa ${x.m}</b> · ${esc(nice(p.n))}<br><span style="opacity:.8">${esc(zn(p))}</span>`+cardRows(agg([x]),false)+PEND}
+function puestoTip(p,head){const ms=mesasDe(p.id);return `<b>${esc(nice(p.n))}</b><br>${esc(zn(p))} · ${esc(TY[tipo(p)].n)} · ${ms.length} mesas<br>`+head+(ms.length?cardRows(agg(ms),false):'')+`<div class="pd">Toque para ver todos los candidatos y listas, y qué hacer aquí.</div>`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STOPS=['#FBE7D9','#FFC9A3','#FF9A5C','#FF6A1A','#B8460B'];
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -417,14 +437,14 @@ function drawMap(){
  if(mode==='prio')pts.filter(q=>q.r<=10).sort((a,b)=>b.r-a.r).forEach(q=>{s+=`<g style="pointer-events:none"><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="11" fill="#121C3B" stroke="#fff" stroke-width="2"/><text x="${q.x.toFixed(1)}" y="${(q.y+4.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#C2F03A" font-family="Sora,sans-serif">${q.r}</text></g>`});
  const ov=$('#ov');ov.setAttribute('viewBox',`0 0 ${Wd} ${H}`);ov.innerHTML=s;
  const near=e=>{const r=ov.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=1e18;pts.forEach(q=>{const d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;b=q}});return bd<(60*60)?b.p:null};
- ov.onmousemove=e=>{const p=near(e);if(!p){hideTip();return}showTip(e,`<b>${esc(nice(p.n))}</b><br>${esc(zn(p))} · ${esc(TY[tipo(p)].n)}<br>`+(mode==='prio'?`Prioridad: puesto <em>#${SM[p.id].r}</em> de 66 para la ${camp==='A'?'Alcaldía':'lista'}`:`${esc(m.l)}: <em>${esc(m.f(m.v(p)))}</em>`+(m.rate?` (${p100(m.v(p))})`:''))+`<br><span style="opacity:.8">Toque para ver qué hacer aquí</span>`)};
+ ov.onmousemove=e=>{const p=near(e);if(!p){hideTip();return}showTip(e,puestoTip(p,mode==='prio'?`Prioridad: <em>#${SM[p.id].r}</em> de 66 para la ${camp==='A'?'Alcaldía':'lista'}`:mode==='tipo'?'':`${esc(m.l)}: <em>${esc(m.f(m.v(p)))}</em>`+(m.rate?` (${p100(m.v(p))})`:'')))};
  ov.onmouseleave=hideTip;ov.onclick=e=>{const p=near(e);if(p)detail(p)};
 }
 function detail(p){
  sel=p.id;const t=tipo(p);
  $('#detail').innerHTML=`<h4>${esc(nice(p.n))}</h4><div style="color:var(--mute)">${esc(zn(p))} · puesto ${esc(p.id)} · ${p.me26} mesas</div><div style="margin-top:6px"><span class="tag" style="background:${TY[t].c};color:${TY[t].k}">${TY[t].n}</span></div><div class="dl">
  <span>Potencial 2026</span><span>${fmt(p.p26)}</span><span>Votaron en 2023</span><span>${p100(p.p23?p.s23/p.p23:null)}</span><span>No votaron 2023</span><span>${fmt((p.p23||0)-p.s23)}</span><span>Votos Pacto Concejo 2023</span><span>${fmt(p.pac23)}</span><span>…eso es, del total de votos</span><span>${p100(p.cv23?p.pac23/p.cv23:null)}</span><span>Votaron por el ganador 2023</span><span>${p100(p.s23?p.vas23/p.s23:null)}</span><span>Votantes nuevos 23-26</span><span>${(p.p26-(p.p23||0)>0?'+':'')+fmt(p.p26-(p.p23||0))}</span></div>
- <div class="act"><b>Qué hacer aquí (${camp==='A'?'Alcaldía':'lista'}):</b> ${ACT[camp][t]}</div>`;
+ <div class="act"><b>Qué hacer aquí (${camp==='A'?'Alcaldía':'lista'}):</b> ${ACT[camp][t]}</div>`+(mesasDe(p.id).length?cardRows(agg(mesasDe(p.id)),true)+PEND:'');
  document.querySelectorAll('.rank li').forEach(li=>li.classList.toggle('on',li.dataset.id===p.id));
 }
 function drawRank(){
@@ -511,14 +531,14 @@ function drawMesas(){
  const mm=MM[mMetric];
  $('#mMetric').innerHTML=Object.keys(MM).map(k=>`<button class="c" data-k="${k}" aria-pressed="${k===mMetric}">${MM[k].l}</button>`).join('')+ib('m_'+mMetric);
  $('#mMetric').querySelectorAll('button.c').forEach(b=>b.onclick=()=>{mMetric=b.dataset.k;drawMesas()});
- $('#mHow').innerHTML={part:'<b>Cada cuadro es una mesa.</b> El color dice cuántas de cada 100 personas inscritas en esa mesa votaron en 2023. La cifra de la derecha es el total del puesto.',pac:'<b>Cada cuadro es una mesa.</b> El color dice cuántos de cada 100 votos válidos al Concejo fueron para el Pacto en esa mesa. En la ciudad fueron 3 de cada 100: una mesa con 6 u 8 ya es fuerte. La cifra de la derecha es el total del puesto.',vas:'<b>Cada cuadro es una mesa.</b> El color dice cuántos de cada 100 votantes de la mesa eligieron a Jonathan Vásquez en 2023. La cifra de la derecha es el total del puesto.'}[mMetric];
+ $('#mHow').innerHTML={part:'<b>Cada cuadro es una mesa.</b> El color dice cuántas de cada 100 personas inscritas en esa mesa votaron en 2023. La cifra de la derecha es el total del puesto.',pac:'<b>Cada cuadro es una mesa.</b> El color dice cuántos de cada 100 votos válidos al Concejo fueron para el Pacto en esa mesa. En la ciudad fueron 3 de cada 100: una mesa con 6 u 8 ya es fuerte. La cifra de la derecha es el total del puesto.',vas:'<b>Cada cuadro es una mesa.</b> El color dice cuántos de cada 100 votantes de la mesa eligieron a Jonathan Vásquez en 2023. La cifra de la derecha es el total del puesto.'}[mMetric]+' <b>Pase el cursor o toque una mesa</b> para ver sus inscritos, votantes, votos por candidato a la Alcaldía y votos por lista al Concejo.';
  const vs=D.mesas.map(mm.v).filter(v=>v!=null).sort((a,b)=>a-b),lo=vs[Math.floor(vs.length*.02)],hi=vs[Math.floor(vs.length*.98)];
  $('#mLo').textContent=mm.f(lo)+' o menos';$('#mHi').textContent=mm.f(hi)+' o más';
  const by={};D.mesas.forEach(x=>(by[x.p]=by[x.p]||[]).push(x));let h='',last='';
  D.puestos.filter(p=>by[p.id]).forEach(p=>{const g=p.z==='RURAL'?'Rural':CN[p.z];if(g!==last){h+=`<div class="cgrp">${esc(g)}</div>`;last=g}
-  const ms=by[p.id];h+=`<div class="mrow"><span class="nm" title="${esc(nice(p.n))}"><i class="sw" style="background:${TY[tipo(p)].c}"></i>${esc(nice(p.n))}</span><span class="cells">${ms.map(x=>{const v=mm.v(x);return `<i style="background:${col(v==null?null:(v-lo)/(hi-lo))}" data-t="${esc('Mesa '+x.m+': votaron '+x.s+' de '+x.c+' inscritos · '+x.pac+' votos Pacto de '+x.cv+' válidos al Concejo · '+x.v+' votos al ganador')}"></i>`}).join('')}</span><span class="v">${esc(mm.f(mm.agg(ms)))}</span></div>`});
+  const ms=by[p.id];h+=`<div class="mrow"><span class="nm" title="${esc(nice(p.n))}"><i class="sw" style="background:${TY[tipo(p)].c}"></i>${esc(nice(p.n))}</span><span class="cells">${ms.map(x=>{const v=mm.v(x);return `<i style="background:${col(v==null?null:(v-lo)/(hi-lo))}" data-i="${D.mesas.indexOf(x)}"></i>`}).join('')}</span><span class="v">${esc(mm.f(mm.agg(ms)))}</span></div>`});
  $('#mesas').innerHTML=h;
- $('#mesas').querySelectorAll('i[data-t]').forEach(c=>{c.onmousemove=e=>showTip(e,esc(c.dataset.t));c.onmouseleave=hideTip});
+ $('#mesas').querySelectorAll('.cells i[data-i]').forEach(c=>{c.onmousemove=e=>showTip(e,mesaTip(D.mesas[+c.dataset.i]));c.onmouseleave=hideTip;c.onclick=e=>{e.stopPropagation();showTip(e,mesaTip(D.mesas[+c.dataset.i]))}});
 }
 
 /* ---------- prioridad ---------- */
