@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barrancabermeja electoral</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: cuarto de guerra de una consultora electoral; orienta a la jefatura de campaña
+   IDEA atlas con brújula: cada mapa trae su lectura y su orden de acción
+   PICTURE superficie de calor continua sobre las 7 comunas, conmutable a puesto, comuna y estrategia
+   COLOUR Praxis: navy #121C3B, papel #F5F3EE, naranja #FF6A1A (calor), lima #C2F03A (acento)
+   TYPE Sora titulares + Inter texto y cifras
+   LAYOUT laptop: brújula arriba, mapa 62% + panel lateral; teléfono: apilado título, mapa, panel */
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EE,#0E1630);--surf:light-dark(#FFFFFF,#17224A);--ink:light-dark(#121C3B,#F5F3EE);--mute:light-dark(#56618A,#B9C1D9);--line:light-dark(#DDE3F0,#2A3A6B);--zero:light-dark(#EEF0F6,#22305C);--chip:light-dark(#EEF0F6,#22305C);--pres:light-dark(#121C3B,#DDE3F0);--nar:#FF6A1A;--lim:#C2F03A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
+p{margin:0}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:#121C3B;color:#F5F3EE;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top img{height:40px;width:auto}
+.conf{font-size:13px;color:#B9C1D9}
+.hero h1{font-size:clamp(30px,4.2vw,48px);margin-top:24px;max-width:22ch}
+.lede{font-size:17px;color:#DDE3F0;max-width:70ch;margin-top:14px}
+.camp{display:inline-flex;margin-top:22px;background:#1E2B52;border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.camp button{font:600 15px Inter,sans-serif;border:0;border-radius:11px;padding:10px 16px;background:transparent;color:#DDE3F0;cursor:pointer;min-height:44px}
+.camp button[aria-pressed=true]{background:#C2F03A;color:#121C3B}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1px;background:#2A3A6B;border-radius:14px;overflow:hidden;margin-top:24px}
+.kpi{background:#1E2B52;padding:14px 16px;position:relative}
+.kpi b{display:block;font:700 clamp(22px,2.4vw,30px) Sora,sans-serif;color:#F5F3EE;white-space:nowrap}
+.kpi b.o{color:#FF6A1A}.kpi b.l{color:#C2F03A}
+.kpi span{font-size:13px;color:#DDE3F0;display:block;line-height:1.35}
+.kpi small{display:block;font-size:12px;color:#9AA4C4;margin-top:4px}
+.kpi .i{position:absolute;top:10px;right:10px}
+.i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;opacity:.7;font:700 12px/1 Sora,sans-serif;cursor:help;padding:0;vertical-align:middle;margin-left:4px;flex:none}
+.i:hover,.i:focus-visible{opacity:1;background:#FF6A1A;border-color:#FF6A1A;color:#fff}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:14px}
+.sec h2{font-size:clamp(22px,2.6vw,30px);max-width:36ch}
+.sub{color:var(--mute);margin-top:8px;max-width:82ch}
+.compass{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.finds{padding:18px;display:flex;flex-direction:column;gap:14px}
+.find{display:grid;grid-template-columns:6px minmax(0,1fr);gap:12px}
+.find::before{content:"";border-radius:3px;background:var(--nar)}
+.find.l::before{background:#8FB800}
+.find h4{font-size:16px;margin-bottom:3px}
+.find p{font-size:14.5px;color:var(--mute)}
+.find p b{color:var(--ink)}
+.focus{padding:18px;display:flex;flex-direction:column;gap:10px}
+.focus h3{font-size:18px}
+.fo{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border-radius:12px;background:var(--chip)}
+.fo .rk{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 16px Sora,sans-serif;background:#121C3B;color:#C2F03A}
+.fo b{display:block;font-size:15px}
+.fo span{font-size:14px;color:var(--mute);display:block}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;margin-top:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctrl button.c{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:40px}
+.ctrl button.c[aria-pressed=true]{background:#121C3B;color:#F5F3EE;border-color:#121C3B}
+.ctrl .lbl{font-size:13px;color:var(--mute);margin-right:4px}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surf)}
+.seg button{font:600 13px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:9px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:#FF6A1A;color:#fff}
+.mapbox{padding:12px;display:flex;flex-direction:column;gap:10px}
+#map{position:relative;height:min(64vh,560px);min-height:400px}
+#map canvas,#map svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.ramp{height:10px;width:170px;border-radius:5px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.side{padding:16px;display:flex;flex-direction:column;gap:12px}
+.side h3{font-size:18px}
+.detail{background:var(--chip);border-radius:12px;padding:12px 14px;font-size:14px}
+.detail h4{font-size:15px;margin-bottom:4px}
+.dl{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin-top:6px}
+.dl span:nth-child(odd){color:var(--mute)}
+.dl span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.act{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.tag{display:inline-block;font:700 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;overflow:auto;max-height:300px}
+.rank li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px;border-radius:8px;cursor:pointer;font-size:14px}
+.rank li:hover,.rank li.on{background:var(--chip)}
+.rank .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.rank .n{color:var(--mute);font-size:12px}
+.tip{position:fixed;pointer-events:none;background:#121C3B;color:#F5F3EE;border:1px solid #2A3A6B;border-radius:12px;padding:10px 12px;font-size:13.5px;z-index:20;max-width:300px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.tip b{font-family:Sora,sans-serif;color:#C2F03A}
+.tip em{font-style:normal;color:#FFB27F}
+.scroll{overflow-x:auto}
+table.ru{border-collapse:separate;border-spacing:2px;width:100%;font-size:13px}
+table.ru th{font-weight:600;color:var(--mute);text-align:left;padding:4px 6px;white-space:nowrap}
+table.ru td{padding:6px;border-radius:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.ru td.h{text-align:right;font-weight:600}
+.quad{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:14px}
+#scatter{position:relative;height:440px}
+#scatter svg{position:absolute;inset:0;width:100%;height:100%}
+.types{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px}
+.ty{border-radius:12px;padding:12px;background:var(--chip);display:flex;flex-direction:column;gap:4px}
+.ty h4{font-size:15px;display:flex;align-items:center;gap:6px}
+.ty .nums{font-size:13px;color:var(--mute)}
+.ty p{font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:16px}
+.card{padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .role{font:700 13px Inter,sans-serif;color:var(--nar)}
+.mini{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:4px}
+.mini div{border-radius:8px;padding:6px 6px;text-align:center}
+.mini b{display:block;font:700 15px Sora,sans-serif;white-space:nowrap}
+.mini span{font-size:11.5px;line-height:1.2;display:block}
+.card p{font-size:14px;color:var(--mute)}
+.card p b{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.bars{display:flex;flex-direction:column;gap:9px;padding:16px}
+.br{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:14px}
+.br .t{line-height:1.25}
+.br .t small{display:block;color:var(--mute);font-size:12px}
+.br .tr{height:22px;background:var(--zero);border-radius:4px;overflow:hidden}
+.br .tr i{display:block;height:100%;border-radius:0 4px 4px 0}
+.br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.hm{border-collapse:separate;border-spacing:2px;font-size:13px;width:100%}
+table.hm th{font-weight:600;color:var(--mute);text-align:left;padding:4px 6px;white-space:nowrap}
+table.hm td{text-align:center;padding:8px 4px;border-radius:4px;font-variant-numeric:tabular-nums;font-weight:600}
+.mesas{padding:14px;display:flex;flex-direction:column;gap:3px}
+.mrow{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px}
+.mrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .cells{display:flex;flex-wrap:wrap;gap:2px}
+.mrow .cells i{width:13px;height:13px;border-radius:2px;display:block}
+.mrow .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cgrp{font:700 13px Sora,sans-serif;margin:10px 0 2px;color:var(--mute)}
+.wts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;padding:16px}
+.wts label{font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.wts input{width:100%;accent-color:#FF6A1A;height:28px}
+table.pt{border-collapse:collapse;width:100%;font-size:14px}
+table.pt th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 6px;white-space:nowrap}
+table.pt td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:top}
+table.pt td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.notes{font-size:14px;color:var(--mute);columns:2 340px;column-gap:32px}
+.notes p{margin:0 0 10px;break-inside:avoid}
+.notes b{color:var(--ink)}
+.flag{border-left:4px solid var(--nar);background:var(--surf);padding:12px 16px;border-radius:0 12px 12px 0;margin-top:16px;font-size:14px}
+footer{background:#121C3B;color:#B9C1D9;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(min-width:901px){.side{overflow:hidden}.rank{max-height:none;flex:1 1 0;min-height:160px}}
+@media(max-width:900px){.mapgrid,.two,.compass,.quad{grid-template-columns:minmax(0,1fr)}#map{height:440px;min-height:0}}
+@media(max-width:600px){#map{height:320px}#scatter{height:360px}.types{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr) max-content}.br .tr{grid-column:1/3;grid-row:2}.mrow{grid-template-columns:minmax(0,1fr) 54px}.mrow .cells{grid-column:1/3;grid-row:2}table.pt{font-size:13px}.hide-s{display:none}}
+</style>
+</head><body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="top"><img src="logo.png" alt="Praxis, consultoría política"><span class="conf">Documento confidencial · Versión 0.2 para revisión · 30 nov 2026</span></div>
+  <h1>Barrancabermeja vota progresista para Presidencia, pero no para el Pacto en lo local</h1>
+  <p class="lede">Cepeda sacó 83.663 votos en la segunda vuelta de 2026; la lista del Pacto al Concejo de 2023 sacó 4.111. La campaña se gana convirtiendo esa diferencia, y la mitad de esa tarea está en 20 puestos.</p>
+  <div class="camp" role="group" aria-label="Campaña">
+   <button id="cA" aria-pressed="true">Alcaldía 2027</button>
+   <button id="cL" aria-pressed="false">Lista de delegados al congreso del Pacto</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<section class="band sec"><div class="wrap">
+ <h2 id="bTitle">Brújula: qué dicen los datos y dónde actuar</h2>
+ <p class="sub" id="bSub"></p>
+ <div class="compass">
+  <div class="panel finds" id="finds"></div>
+  <div class="panel focus"><h3 id="foTitle">Orden de prioridad</h3><div id="focus" style="display:flex;flex-direction:column;gap:8px"></div></div>
+ </div>
+</div></section>
+
+<section class="band sec" style="padding-top:0"><div class="wrap">
+ <h2 id="mapTitle">Mapa de calor</h2>
+ <p class="sub" id="mapSub"></p>
+ <div class="ctrl" style="margin-top:14px"><span class="lbl">Vista</span><div class="seg" id="modes"></div><button class="i" data-i="vista" aria-label="Qué es cada vista">i</button></div>
+ <div class="ctrl" id="metrics" style="margin-top:10px" role="group" aria-label="Variable del mapa"></div>
+ <div class="mapgrid">
+  <div class="panel mapbox">
+   <div class="fig" id="map"><canvas id="cv"></canvas><svg id="ov"></svg></div>
+   <div class="legend" id="legend"></div>
+   <div>
+    <h3 style="font-size:16px;margin:6px 0 4px">Zona rural <button class="i" data-i="rural" aria-label="Sobre la zona rural">i</button></h3>
+    <div class="scroll"><table class="ru" id="ruTab"></table></div>
+   </div>
+  </div>
+  <aside class="panel side">
+   <div class="detail" id="detail"><h4>Señale un punto del mapa</h4>Al pasar el cursor o tocar el mapa aparece el puesto más cercano, con sus cifras, su tipo y la acción recomendada.</div>
+   <h3 id="rkTitle">Puestos</h3>
+   <ol class="rank" id="rank"></ol>
+  </aside>
+ </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2>Cuatro tipos de puesto, cuatro tareas distintas</h2>
+ <p class="sub">Cada puesto se ubica según su participación en 2023 y la fuerza relativa del Pacto en el Concejo. Las líneas son las medianas de la ciudad (73,3 % de participación y 2,97 % de voto Pacto), así que «alto» y «bajo» son relativos a Barrancabermeja. <button class="i" data-i="tipo" aria-label="Cómo se clasifica">i</button></p>
+ <div class="quad">
+  <div class="panel" style="padding:10px"><div id="scatter"></div></div>
+  <div class="panel types" id="types"></div>
+ </div>
+</div></section>
+
+<section class="band sec" style="padding-top:0"><div class="wrap">
+ <h2 id="cTitle">Lectura por comuna</h2>
+ <p class="sub">Rol estratégico, cifras clave y qué hacer en cada territorio. Las cifras son de 2023 salvo el potencial y el crecimiento, que llegan a 2026.</p>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2>El voto progresista crece en las presidenciales y se cae en las territoriales</h2>
+ <p class="sub">Votos en Barrancabermeja por la opción del Pacto o su candidato. Las cifras municipales vienen de fuentes publicadas, salvo el Concejo y la Alcaldía 2023, sumados mesa a mesa.</p>
+ <div class="two">
+  <div class="panel bars" id="trend"></div>
+  <div class="panel" style="padding:16px">
+   <h3 style="font-size:18px">Participación por comuna <button class="i" data-i="hmpart" aria-label="Cómo leer">i</button></h3>
+   <p class="sub" style="font-size:14px;margin-bottom:10px">En las territoriales vota mucha más gente que en Congreso. La Comuna 2 es la que menos vota en todas las elecciones.</p>
+   <div class="scroll"><table class="hm" id="hmPart"></table></div>
+   <h3 style="font-size:18px;margin-top:18px">Crecimiento del censo, 2015 a 2026 <button class="i" data-i="hmpot" aria-label="Cómo leer">i</button></h3>
+   <p class="sub" style="font-size:14px;margin-bottom:10px">La ciudad electoral crece hacia el oriente y lo rural: Comuna 7, Comuna 6 y la zona rural suman 7 de cada 10 inscritos nuevos.</p>
+   <div class="scroll"><table class="hm" id="hmPot"></table></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2>Mesa por mesa: las 593 mesas de 2023</h2>
+ <p class="sub">Cada cuadro es una mesa. Úselo para asignar testigos y para ver, dentro de un mismo colegio, en qué mesas se concentra el voto o la abstención.</p>
+ <div class="ctrl" id="mMetric" style="margin-top:14px" role="group" aria-label="Variable por mesa"></div>
+ <div class="legend" style="margin-top:10px"><span id="mLo"></span><span class="ramp" id="mRamp"></span><span id="mHi"></span></div>
+ <div class="panel mesas" id="mesas" style="margin-top:10px"></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2 id="prTitle">Puestos prioritarios</h2>
+ <p class="sub" id="prSub"></p>
+ <div class="panel" style="margin-top:14px"><div class="wts" id="wts"></div></div>
+ <div class="panel scroll" style="margin-top:12px;padding:8px 12px"><table class="pt" id="ptab"></table></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2>Fuentes, método y lo que falta</h2>
+ <div class="flag"><b>Pendiente para la versión 0.3:</b> los resultados oficiales por mesa de Congreso y Presidencia 2018 a 2026 (archivos MMV de la Registraduría citados en el oficio RNEC-S-2026-0160002). Con ellos se cruza en cada puesto el voto de Cepeda y del Pacto al Senado con el de 2023, que es la medida exacta del voto por convertir. Falta también la participación 2022 por mesa (archivo E-11 de 17 MB).</div>
+ <div class="notes" style="margin-top:18px">
+  <p><b>Potencial y puestos.</b> Registraduría: Divipole y censo electoral por mesa de 2015, 2018, 2019, 2022, 2023 y 2026 (oficio RNEC-S-2026-0160002, 5-oct-2026). El total del Divipole coincide con la suma del censo por mesa en todas las elecciones.</p>
+  <p><b>Coordenadas.</b> Divipole Congreso 2026, latitud y longitud oficiales de cada puesto.</p>
+  <p><b>Resultados 2023 por mesa.</b> Archivo oficial MMV_2023 de la Registraduría, filtrado en el repositorio público github.com/Jotica69/Alcald-a-Barrancabermeja-2023. Sus 593 mesas coinciden una a una con el censo oficial. Ese repositorio usa un potencial de 166.580; aquí se usa el oficial, 187.483. Vanguardia publicó 71.183 votos para el ganador; el archivo por mesa suma 72.593.</p>
+  <p><b>Participación 2018 y 2019.</b> E-11 consolidados por puesto (Registraduría): datos estadísticos de lectura óptica, no resultados.</p>
+  <p><b>Comunas.</b> GeoJSON de terceros (github.com/LCPallares/barrancabermeja-comunas-geojson), no oficial. 54 de 55 puestos urbanos caen en la comuna que les asigna la Registraduría. Trazado aproximado.</p>
+  <p><b>Superficie de calor.</b> Es una interpolación entre puestos, no un dato por manzana. Supone que el votante vive cerca de su puesto, algo cierto en general pero no siempre. Para decidir, use el valor del puesto.</p>
+  <p><b>Series largas.</b> La Registraduría reasignó códigos de puesto entre 2015 y 2022: por eso las comparaciones largas van por comuna, y por puesto solo 2023 contra 2026.</p>
+  <p><b>Cifras municipales del Pacto.</b> Senado, Cámara y primera vuelta 2026: boletines de la Registraduría en colombia.com (preconteo). Segunda vuelta 2026: Vanguardia, Blu Radio y Telepetróleo (escrutinio). Petro 2022: Vanguardia. Asamblea 2023: Vanguardia. Consulta 2025: Enlace Televisión.</p>
+  <p><b>Análisis.</b> Las lecturas y acciones son recomendaciones técnicas de Praxis a partir de estos datos. Las decisiones de alianzas y de conducción son de la jefatura política.</p>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap"><span>Praxis · Documento confidencial · Uso interno de la campaña</span><span>Estrategia · Gobierno · Territorio</span></div></footer>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>n==null||isNaN(n)?'–':Math.round(n).toLocaleString('es-CO');
+const pct=(n,d=1)=>n==null||isNaN(n)?'–':(n*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STOPS=['#FBE7D9','#FFC9A3','#FF9A5C','#FF6A1A','#B8460B'];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgb=t=>{t=Math.max(0,Math.min(1,t));const s=t*(STOPS.length-1),i=Math.min(STOPS.length-2,Math.floor(s)),f=s-i,a=hx(STOPS[i]),b=hx(STOPS[i+1]);return a.map((v,k)=>Math.round(v+(b[k]-v)*f))};
+const col=t=>t==null||isNaN(t)?'var(--zero)':'rgb('+rgb(t).join(',')+')';
+const inkOn=t=>t>0.62?'#fff':'#121C3B';
+const RAMP='linear-gradient(90deg,'+STOPS.join(',')+')';
+$('#mRamp').style.background=RAMP;
+const CN={C1:'Comuna 1',C2:'Comuna 2',C3:'Comuna 3',C4:'Comuna 4',C5:'Comuna 5',C6:'Comuna 6',C7:'Comuna 7',RURAL:'Rural',CARCEL:'Cárcel'};
+const nice=s=>s.toLowerCase().replace(/(^|[\s.(])([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bSd\b(?!\.)/g,'Sd.').replace(/\bCol\b(?!\.)/g,'Col.').replace(/\bIe\b/g,'IE').replace(/\bUis\b/g,'UIS');
+const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const zn=p=>p.z==='RURAL'?p.lab:CN[p.z];
+
+/* ---------- bocadillos ---------- */
+const INFO={
+ k_pot:'<b>Potencial electoral 2026</b><br>Ciudadanos habilitados para votar en Barrancabermeja en las elecciones de Congreso de marzo de 2026. Es el universo máximo de votantes.<br><em>Fuente:</em> censo electoral por mesa, Registraduría.',
+ k_cep:'<b>Techo progresista</b><br>Votos de Iván Cepeda (Pacto Histórico) en la segunda vuelta presidencial de junio de 2026, 64,9 % de los votos. Muestra cuánta gente en la ciudad está dispuesta a votar por la opción del Pacto cuando la elección es nacional.<br><em>Fuente:</em> escrutinio municipal, Vanguardia y Blu Radio.',
+ k_sen:'<b>Voto de partido al Congreso</b><br>Votos de la lista del Pacto al Senado en marzo de 2026: 33,4 % de los votos válidos. Es la marca del partido en una elección de listas, a medio camino entre lo nacional y lo local.<br><em>Fuente:</em> boletín de la Registraduría (preconteo).',
+ k_con:'<b>Consulta del Pacto, octubre 2025</b><br>31.643 personas votaron en Barrancabermeja la consulta al Senado del Pacto; 17.255 lo hicieron por Laura Ahumada. Es lo más parecido a un censo de la militancia activa del partido en la ciudad.<br><em>Fuente:</em> Enlace Televisión.',
+ k_pac:'<b>Piso territorial del Pacto</b><br>Votos de la lista del Pacto Histórico al Concejo en octubre de 2023: 3,3 % de los votos válidos. Es el voto de marca del partido en lo local. Es el piso desde el que arranca cualquier campaña territorial del Pacto.<br><em>Fuente:</em> resultados por mesa MMV 2023, Registraduría.',
+ k_abs:'<b>Abstención territorial</b><br>Habilitados que no votaron en las territoriales de 2023 (187.483 habilitados, 132.133 votantes). Es la reserva de votos más grande, aunque una parte es censo desactualizado: personas que se mudaron o fallecieron.',
+ vista:'<b>Superficie de calor</b>: interpola entre los puestos para dibujar un continuo. Para porcentajes promedia los puestos cercanos; para cantidades suma su peso. <br><b>Por puesto</b>: cada zona toma el color del puesto más cercano (área de influencia).<br><b>Por comuna</b>: un color por comuna con el total de sus puestos.<br><b>Estrategia</b>: colorea por el tipo de puesto (bastión, por despertar, por persuadir, por abrir).',
+ pot26:'<b>Potencial 2026</b><br>Habilitados del puesto en el censo de Congreso 2026. Dice dónde está la gente, no cómo vota.',
+ crec:'<b>Votantes nuevos 2023 a 2026</b><br>Cambio de habilitados del puesto entre las territoriales 2023 y el Congreso 2026. Positivo: llegaron inscritos nuevos. Negativo: la Registraduría movió mesas a otro puesto. Señala barrios en expansión, con votantes sin lealtades formadas.',
+ part23:'<b>Participación 2023</b><br>Votantes sobre habilitados del puesto en las territoriales de octubre de 2023, la elección más parecida a la de 2027. Mediana de la ciudad: 73,3 %.',
+ abst23:'<b>Abstención 2023</b><br>Personas habilitadas que no votaron en 2023. En una Alcaldía, la campaña que moviliza a parte de ellas suele definir el resultado.',
+ pacv:'<b>Votos Pacto al Concejo 2023</b><br>Votos de la lista del Pacto Histórico al Concejo. Es el voto propio del partido en lo local: donde hay más, hay más afiliados probables, líderes y testigos posibles.',
+ pacp:'<b>% Pacto al Concejo 2023</b><br>Votos del Pacto sobre los votos válidos al Concejo del puesto. Mide la fuerza relativa, sin importar el tamaño del puesto. Mediana de la ciudad: 2,97 %; máximo: 9,2 %.',
+ vas:'<b>% ganador Alcaldía 2023</b><br>Votos de Jonathan Vásquez (coalición «Escribamos un Nuevo Capítulo», 54,9 % en la ciudad) sobre los votantes del puesto. Indica dónde pesa más la estructura que ganó en 2023.',
+ tipo:'<b>Tipología</b><br><b>Bastión</b>: Pacto alto y participación alta. Consolidar y cuidar el voto.<br><b>Por despertar</b>: Pacto alto y participación baja. Hay simpatía que no sale a votar: movilizar.<br><b>Por persuadir</b>: Pacto bajo y participación alta. Votan, pero por otros: mensaje y propuesta.<br><b>Por abrir</b>: ambos bajos. Presencia básica y escucha.<br>Alto o bajo se mide contra la mediana de la ciudad.',
+ rural:'<b>Zona rural</b><br>Once puestos en los corregimientos. Se muestran en tabla porque no hay límites rurales confiables para pintar. El calor de cada columna es relativo a lo rural.',
+ hmpart:'<b>Cómo leer</b><br>Cada celda es el porcentaje de habilitados que votó. 2018 y 2019 salen de los formularios E-11 (lectura óptica); 2023, de los resultados por mesa. Calor más intenso, más participación.',
+ hmpot:'<b>Cómo leer</b><br>Miles de habilitados por comuna en cada elección. La última fila es el cambio entre 2015 y 2026: calor más intenso, más crecimiento.',
+ idx:'<b>Índice de prioridad</b><br>Cada factor se lleva a una escala de 0 a 1 contra el puesto más alto y se suma con los pesos de los controles. No es un pronóstico: ordena dónde rinde más el trabajo de campo.',
+ m_part:'<b>Participación por mesa</b><br>Votantes sobre habilitados de la mesa en 2023.',m_pac:'<b>% Pacto por mesa</b><br>Votos del Pacto sobre votos válidos al Concejo de la mesa en 2023.',m_vas:'<b>% ganador por mesa</b><br>Votos de Jonathan Vásquez sobre votantes de la mesa en 2023.'};
+const tip=$('#tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.hidden=false;const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=Math.max(8,e.clientX-r.width-14);if(y+r.height>innerHeight-8)y=Math.max(8,e.clientY-r.height-14);tip.style.left=x+'px';tip.style.top=y+'px'};
+const hideTip=()=>tip.hidden=true;
+document.addEventListener('mouseover',e=>{const b=e.target.closest('.i');if(b&&INFO[b.dataset.i])showTip(e,INFO[b.dataset.i])});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.i'))hideTip()});
+document.addEventListener('click',e=>{const b=e.target.closest('.i');if(b){e.preventDefault();e.stopPropagation();const r=b.getBoundingClientRect();showTip({clientX:r.left,clientY:r.bottom},INFO[b.dataset.i]);return}if(!e.target.closest('#map'))hideTip()});
+const ib=k=>`<button class="i" data-i="${k}" aria-label="Explicación">i</button>`;
+
+const KP=[['191.130','Potencial electoral 2026','Registraduría','','k_pot'],['83.663','Cepeda, 2.ª vuelta 2026 · 64,9 %','Techo progresista','l','k_cep'],['35.019','Pacto al Senado 2026 · 33,4 %','Voto de partido','l','k_sen'],['31.643','Votantes en la consulta del Pacto 2025','17.255 por Laura Ahumada','l','k_con'],['4.111','Pacto al Concejo 2023 · 3,3 %','Piso territorial','o','k_pac'],['55.350','No votaron en 2023 · 29,5 %','Reserva por movilizar','o','k_abs']];
+$('#kpis').innerHTML=KP.map(k=>`<div class="kpi">${ib(k[4])}<b class="${k[3]}">${k[0]}</b><span>${k[1]}</span><small>${k[2]}</small></div>`).join('');
+
+/* ---------- tipología ---------- */
+const MED_P=0.02974,MED_T=0.7330;
+const TY={B:{n:'Bastión',c:'#C2F03A',k:'#121C3B'},D:{n:'Por despertar',c:'#FF6A1A',k:'#fff'},P:{n:'Por persuadir',c:'#6F7BA0',k:'#fff'},A:{n:'Por abrir',c:'#C9D0E2',k:'#121C3B'}};
+const tipo=p=>{const a=p.cv23?p.pac23/p.cv23:0,t=p.p23?p.s23/p.p23:0;return a>=MED_P?(t>=MED_T?'B':'D'):(t>=MED_T?'P':'A')};
+const ACT={A:{B:'Cuidar el voto: testigos en todas las mesas, red de multiplicadores y base para irradiar a puestos vecinos.',D:'Movilizar: puerta a puerta, transporte el día de elección y recordación. Aquí rinde más cada hora de trabajo.',P:'Persuadir: mensaje de ciudad, propuesta concreta y voceros con arraigo. Votan, pero no por el Pacto.',A:'Abrir: presencia básica, escucha y alianzas con líderes locales antes de invertir más.'},
+ L:{B:'Núcleo de la lista: afiliación, carnetización y candidatos a delegado de estos puestos.',D:'Afiliar y activar: hay simpatizantes que no participan. Jornadas de afiliación y convocatoria directa.',P:'Prioridad baja para la lista; cultivar referentes para la Alcaldía.',A:'Prioridad mínima para la lista.'}};
+
+/* ---------- análisis por campaña ---------- */
+const AN={
+A:{bt:'Brújula para la Alcaldía: dónde se gana 2027',bs:'Lectura experta de Praxis a partir de los datos. Lo que sigue orienta el trabajo de campo; las alianzas son decisión de la jefatura política.',
+ f:[['El voto que decide no es el voto de marca','El Pacto sacó <b>4.111</b> votos al Concejo en 2023 y el ganador de la Alcaldía, <b>72.593</b>. Con el voto propio del partido no alcanza: la candidatura necesita sumar a los 83.663 que votaron por Cepeda, que no votaron por el Pacto en lo local.'],
+  ['La mitad de la tarea está en 20 puestos','Los 20 puestos «por despertar» (Pacto por encima de la mediana y participación por debajo) suman <b>82.206 habilitados</b>, <b>28.769 abstencionistas</b> (52 % de toda la abstención) y la mitad del voto Pacto 2023. Es el territorio de mayor rendimiento.'],
+  ['La Comuna 2 es la gran reserva, con una advertencia','Es la que menos vota en todas las elecciones (61,8 % en 2023) y concentra <b>10.317</b> abstencionistas, casi 1 de cada 5. Pero es la única comuna cuyo censo cayó desde 2015 (−7 %): parte de esa abstención son personas que ya no viven allí. Hay que verificar con líderes antes de invertir.'],
+  ['La ciudad nueva no tiene dueño todavía','Comuna 7, Comuna 6 y la zona rural sumaron <b>19.708</b> de los 26.909 inscritos nuevos desde 2015. Son también donde más pesó el ganador de 2023 (62 % en C6 y C7). Requieren persuasión con agenda de ciudad, no solo movilización.'],
+  ['Donde el ganador de 2023 fue más débil, hay espacio','En Comuna 1, Comuna 2 y la zona rural el ganador quedó cerca del 50 %, frente al 62 % de C6 y C7. Son los puntos de entrada más baratos para una candidatura nueva.']],
+ fo:[['Puestos «por despertar» de Comuna 2 y Comuna 1','IE Infantas, Galán, Inst. Tec. Industrial, Primero de Mayo: movilización y puerta a puerta.'],['Comuna 3, la más grande','29.661 habilitados. Las Bethlemitas (2.294 abstencionistas) y La Libertad: movilizar y persuadir.'],['Comuna 5 como base','Mayor participación urbana (74 %) y mayor voto Pacto: testigos y multiplicadores para irradiar.'],['Comuna 6 y Comuna 7','Camilo Torres es la mayor abstención de la ciudad (3.031). Persuasión frente a la estructura del ganador.'],['El Centro y corregimientos','11.733 habilitados en las dos sedes de El Centro, 74 % de participación: presencia física y logística.']]},
+L:{bt:'Brújula para la lista de delegados: dónde está el partido',bs:'En la elección de delegados votan afiliados, no todo el censo. Los datos electorales sirven como mapa de dónde están los simpatizantes del Pacto.',
+ f:[['El voto propio del Pacto está concentrado','Comuna 5, Comuna 1 y Comuna 2 reúnen el <b>55 %</b> del voto Pacto al Concejo 2023 con el 42 % del potencial. Ahí están los simpatizantes más probables para afiliar y movilizar.'],
+  ['Comuna 5 es el núcleo','Tiene el mayor voto Pacto (<b>858</b>) y la mayor proporción (4,7 %). Allí están los tres puestos más fuertes de la ciudad: Mary Villamizar (9,2 %), Santana (6,7 %) y Chico (5,2 %).'],
+  ['La consulta de 2025 mostró una base grande y disputada','<b>31.643</b> personas votaron la consulta del Pacto en Barrancabermeja y <b>17.255</b> lo hicieron por Laura Ahumada. La lista compite en un espacio donde ese sector pesa mucho: alianza o diferenciación es una decisión política de la jefatura.'],
+  ['Simpatía que no participa','IE Infantas, UIS e Inst. Tec. Industrial tienen Pacto por encima del 4 % pero participación de 55 a 69 %. Son puestos para jornadas de afiliación y convocatoria directa.'],
+  ['La lista debe sumar a la Alcaldía, no competir con ella','Los puestos núcleo de la lista son también «bastiones» o «por despertar» de la Alcaldía. Cada afiliado activado es un testigo y un multiplicador para 2027.']],
+ fo:[['Comuna 5','Santana, Divino Niño, Mary Villamizar, 26 de Marzo: afiliación y candidatos a delegado.'],['Comuna 1','Intecoba y Primero de Mayo: segundo núcleo, 742 votos Pacto.'],['Comuna 2','IE Infantas y Liceo Nueva Generación: simpatía alta, participación baja.'],['Comuna 3','596 votos Pacto en la comuna más grande: cultivar referentes.'],['Rural, C6 y C7','Voto Pacto bajo (1,6 a 2,9 %): presencia mínima para la lista.']]}};
+
+/* ---------- fichas por comuna ---------- */
+const CARDS={C1:['Bastión secundario','Uno de los puntos más débiles del ganador 2023 (50 %).','Primero de Mayo combina 5,1 % Pacto y 63,6 % de participación: es el puesto «por despertar» más claro de la comuna. Puerta a puerta y testigos.','Segundo núcleo del Pacto: Intecoba (179 votos) y Primero de Mayo (129). Afiliación y candidatos a delegado.'],
+C2:['Reserva de abstención','Vota poco en todas las elecciones; censo en caída (−7 % desde 2015).','Mayor bolsa de abstención (10.317). Priorizar IE Infantas, Galán e Inst. Tec. Industrial, y depurar con líderes quién sigue viviendo en el barrio antes de invertir en transporte.','Segundo % Pacto de la ciudad (4,1 %). UIS e Inst. Tec. Industrial tienen simpatía sin participación: jornadas de afiliación.'],
+C3:['La más grande, en disputa','29.661 habilitados, el 15,5 % de la ciudad.','Decide por tamaño. Las Bethlemitas tiene 2.294 abstencionistas con 63,5 % de participación. Mezclar movilización con persuasión; el ganador 2023 sacó 57 %.','Voto Pacto medio (596). Cultivar referentes en La Libertad y La Belén.'],
+C4:['Disputa media','Crecimiento moderado (+7 %).','El Castillo es el puesto más grande de la comuna (7.030 habilitados) y suma 2.037 abstencionistas. Real de Mares es el que más inscritos ganó (+685).','Prioridad media-baja (2,8 % Pacto).'],
+C5:['Bastión del Pacto','Mayor participación urbana (74 %) y mayor voto Pacto (858).','Base de operación: testigos, multiplicadores y punto de irradiación hacia C1 y C6. Cuidar el voto antes que buscarlo.','Núcleo de la lista: Santana (233 votos), Divino Niño (154), Mary Villamizar (9,2 %).'],
+C6:['Territorio del ganador 2023','62 % para el ganador; +40 % de inscritos desde 2015.','Camilo Torres, el puesto más grande de la ciudad, tiene la mayor abstención (3.031) y es «por despertar»: movilizar allí. En el resto, persuasión con agenda de ciudad y voceros del barrio.','Prioridad baja para la lista (2,9 % Pacto).'],
+C7:['Ciudad nueva','La que más crece: +59 % desde 2015.','Votantes recientes, sin lealtades formadas y con fuerte presencia del ganador 2023 (62 %). Mensaje de futuro y servicios; Ciudadela Educativa concentra el volumen.','Voto Pacto más bajo de lo urbano (2,4 %). Mínima.'],
+RURAL:['Rural: vota mucho, Pacto ausente','74 % de participación; +54 % de inscritos desde 2015.','El Centro (dos sedes, 11.733 habilitados) pesa como una comuna. Requiere presencia física, logística de transporte y alianzas con juntas de acción comunal.','Voto Pacto 1,6 %. Fuera de foco para la lista.']};
+
+let D,camp='A',metric='part23',mode='surf',mMetric='part',W={},sel=null,urb=[],geoP=null;
+const M={
+ part23:{l:'Participación 2023',rate:1,v:p=>p.p23?p.s23/p.p23:null,f:pct,a:ps=>ps.reduce((s,p)=>s+p.s23,0)/ps.reduce((s,p)=>s+(p.p23||0),0),d:'Dónde se vota más y dónde menos en una elección local.'},
+ abst23:{l:'Abstención 2023',rate:0,v:p=>Math.max(0,(p.p23||0)-p.s23),f:fmt,a:ps=>ps.reduce((s,p)=>s+Math.max(0,(p.p23||0)-p.s23),0),d:'Dónde están las personas habilitadas que no votaron en 2023.'},
+ pacp:{l:'% Pacto 2023',rate:1,v:p=>p.cv23?p.pac23/p.cv23:null,f:n=>pct(n,1),a:ps=>ps.reduce((s,p)=>s+p.pac23,0)/ps.reduce((s,p)=>s+p.cv23,0),d:'Dónde es más fuerte, en proporción, el voto propio del Pacto.'},
+ pacv:{l:'Votos Pacto 2023',rate:0,v:p=>p.pac23,f:fmt,a:ps=>ps.reduce((s,p)=>s+p.pac23,0),d:'Dónde se concentra en cantidad el voto del Pacto al Concejo.'},
+ vas:{l:'% ganador 2023',rate:1,v:p=>p.s23?p.vas23/p.s23:null,f:n=>pct(n,0),a:ps=>ps.reduce((s,p)=>s+p.vas23,0)/ps.reduce((s,p)=>s+p.s23,0),d:'Dónde pesó más la estructura que ganó la Alcaldía en 2023.'},
+ pot26:{l:'Potencial 2026',rate:0,v:p=>p.p26,f:fmt,a:ps=>ps.reduce((s,p)=>s+p.p26,0),d:'Dónde vive la mayor cantidad de votantes habilitados.'},
+ crec:{l:'Votantes nuevos',rate:0,v:p=>p.p26-(p.p23||0),f:n=>(n>0?'+':'')+fmt(n),a:ps=>ps.reduce((s,p)=>s+p.p26-(p.p23||0),0),d:'Dónde llegaron inscritos nuevos entre 2023 y 2026.'}};
+const ORDER={A:['part23','abst23','vas','pacp','pot26','crec','pacv'],L:['pacp','pacv','part23','abst23','pot26','vas','crec']};
+const MODES=[['surf','Superficie de calor'],['vor','Por puesto'],['com','Por comuna'],['tipo','Estrategia']];
+
+function renderCompass(){
+ const a=AN[camp];$('#bTitle').textContent=a.bt;$('#bSub').textContent=a.bs;
+ $('#finds').innerHTML=a.f.map(f=>`<div class="find ${camp==='L'?'l':''}"><div><h4>${f[0]}</h4><p>${f[1]}</p></div></div>`).join('');
+ $('#foTitle').textContent=camp==='A'?'Dónde enfocar, en orden':'Dónde construir la lista, en orden';
+ $('#focus').innerHTML=a.fo.map((f,i)=>`<div class="fo"><span class="rk">${i+1}</span><div><b>${f[0]}</b><span>${f[1]}</span></div></div>`).join('');
+}
+
+/* ---------- mapa ---------- */
+let proj=null;
+function project(){
+ const el=$('#map'),Wd=el.clientWidth,H=el.clientHeight;let xs=[],ys=[];
+ D.geo.forEach(g=>g.polys.forEach(r=>r.forEach(([x,y])=>{xs.push(x);ys.push(y)})));
+ const k=Math.cos(7.06*Math.PI/180),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pad=14;
+ const sc=Math.min((Wd-2*pad)/((x1-x0)*k),(H-2*pad)/(y1-y0)),ox=(Wd-(x1-x0)*k*sc)/2,oy=(H-(y1-y0)*sc)/2;
+ proj={Wd,H,P:(x,y)=>[ox+(x-x0)*k*sc,oy+(y1-y)*sc],mPerPx:111320/sc};
+}
+const pathOf=g=>g.polys.map(r=>'M'+r.map(q=>proj.P(...q).map(v=>v.toFixed(1)).join(',')).join('L')+'Z').join('');
+function domain(vals){const v=vals.filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return [v[Math.floor(v.length*.05)],v[Math.ceil(v.length*.95)-1]]}
+function drawMap(){
+ project();const {Wd,H,P}=proj,m=M[metric],cv=$('#cv'),dpr=Math.min(2,devicePixelRatio||1);
+ cv.width=Wd*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,Wd,H);
+ const pts=urb.map(p=>{const[x,y]=P(p.lon,p.lat);return {p,x,y,v:m.v(p),t:tipo(p)}});
+ let lo,hi,leg='';
+ const step=mode==='surf'?4:3,img=ctx.createImageData(Math.ceil(Wd/step),Math.ceil(H/step));
+ const nearest=(x,y)=>{let b=null,bd=1e18;for(const q of pts){const d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;b=q}}return b};
+ if(mode==='com'){
+  const cvz={};['C1','C2','C3','C4','C5','C6','C7'].forEach(c=>cvz[c]=m.a(D.puestos.filter(p=>p.z===c)));
+  const vs=Object.values(cvz);lo=Math.min(...vs);hi=Math.max(...vs);
+  D.geo.forEach(g=>{ctx.fillStyle=col((cvz[g.c]-lo)/(hi-lo||1));ctx.fill(new Path2D(pathOf(g)))});
+  leg=`<span>${m.f(lo)}</span><span class="ramp" style="background:${RAMP}"></span><span>${m.f(hi)}</span><span>Total de cada comuna</span>`;
+ }else if(mode==='tipo'){
+  for(let j=0;j<img.height;j++)for(let i=0;i<img.width;i++){const q=nearest(i*step+step/2,j*step+step/2),c=hx(TY[q.t].c),o=(j*img.width+i)*4;img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=255}
+  leg=Object.keys(TY).map(k=>`<span><i class="sw" style="background:${TY[k].c}"></i>${TY[k].n}</span>`).join('')+ib('tipo');
+ }else{
+  let grid;
+  if(mode==='vor'){[lo,hi]=domain(pts.map(q=>q.v));grid=(x,y)=>nearest(x,y).v}
+  else if(m.rate){[lo,hi]=domain(pts.map(q=>q.v));grid=(x,y)=>{let s=0,w=0;for(const q of pts){if(q.v==null)continue;const d2=(q.x-x)**2+(q.y-y)**2+16;const ww=1/(d2*d2);s+=ww*q.v;w+=ww}return s/w}}
+  else{const bw=420/proj.mPerPx,b2=2*bw*bw;grid=(x,y)=>{let s=0;for(const q of pts){const d2=(q.x-x)**2+(q.y-y)**2;if(d2<9*b2)s+=Math.max(0,q.v)*Math.exp(-d2/b2)}return s};
+   let mx=0;for(let j=0;j<img.height;j+=2)for(let i=0;i<img.width;i+=2)mx=Math.max(mx,grid(i*step,j*step));lo=0;hi=mx}
+  for(let j=0;j<img.height;j++)for(let i=0;i<img.width;i++){const v=grid(i*step+step/2,j*step+step/2),c=rgb((v-lo)/(hi-lo||1)),o=(j*img.width+i)*4;img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=255}
+  const dens=mode==='surf'&&!m.rate;
+  leg=`<span>${dens?'Menor concentración':m.f(lo)}</span><span class="ramp" style="background:${RAMP}"></span><span>${dens?'Mayor concentración':m.f(hi)}</span><span>${mode==='surf'?(m.rate?'Interpolado entre puestos':'Densidad: suma de puestos cercanos'):'Valor del puesto más cercano'}</span>`;
+ }
+ if(mode==='tipo'||(mode!=='com')){const off=document.createElement('canvas');off.width=img.width;off.height=img.height;off.getContext('2d').putImageData(img,0,0);ctx.imageSmoothingEnabled=mode==='surf';ctx.drawImage(off,0,0,img.width*step,img.height*step);
+  ctx.globalCompositeOperation='destination-in';ctx.fillStyle='#000';const all=new Path2D();D.geo.forEach(g=>all.addPath(new Path2D(pathOf(g))));ctx.fill(all);ctx.globalCompositeOperation='source-over'}
+ $('#legend').innerHTML=leg;
+ let s=`<g fill="none" stroke="var(--surf)" stroke-width="2.5">${D.geo.map(g=>`<path d="${pathOf(g)}"/>`).join('')}</g><g fill="none" stroke="#121C3B" stroke-opacity=".35" stroke-width=".8">${D.geo.map(g=>`<path d="${pathOf(g)}"/>`).join('')}</g>`;
+ pts.forEach(q=>{s+=`<rect x="${(q.x-2).toFixed(1)}" y="${(q.y-2).toFixed(1)}" width="4" height="4" fill="#121C3B" stroke="#fff" stroke-width="1" transform="rotate(45 ${q.x.toFixed(1)} ${q.y.toFixed(1)})" ${sel===q.p.id?'stroke-width="2.5"':''}/>`});
+ const cvz={};['C1','C2','C3','C4','C5','C6','C7'].forEach(c=>cvz[c]=m.a(D.puestos.filter(p=>p.z===c)));
+ D.geo.forEach(g=>{let cx=0,cy=0,n=0;g.polys[0].forEach(q=>{const[a,b]=P(...q);cx+=a;cy+=b;n++});const lab=g.c.replace('C','C ')+(mode==='com'?' · '+m.f(cvz[g.c]):'');s+=`<text x="${(cx/n).toFixed(0)}" y="${(cy/n).toFixed(0)}" text-anchor="middle" font-size="13" font-weight="700" fill="#121C3B" style="paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none">${esc(lab)}</text>`});
+ const ov=$('#ov');ov.setAttribute('viewBox',`0 0 ${Wd} ${H}`);ov.innerHTML=s;
+ const near=e=>{const r=ov.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=1e18;pts.forEach(q=>{const d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;b=q}});return bd<(60*60)?b.p:null};
+ ov.onmousemove=e=>{const p=near(e);if(!p){hideTip();return}showTip(e,`<b>${esc(nice(p.n))}</b><br>${esc(zn(p))} · ${esc(TY[tipo(p)].n)}<br>${esc(m.l)}: <em>${esc(m.f(m.v(p)))}</em>`)};
+ ov.onmouseleave=hideTip;ov.onclick=e=>{const p=near(e);if(p)detail(p)};
+}
+function detail(p){
+ sel=p.id;const t=tipo(p);
+ $('#detail').innerHTML=`<h4>${esc(nice(p.n))}</h4><div style="color:var(--mute)">${esc(zn(p))} · puesto ${esc(p.id)} · ${p.me26} mesas</div><div style="margin-top:6px"><span class="tag" style="background:${TY[t].c};color:${TY[t].k}">${TY[t].n}</span></div><div class="dl">
+ <span>Potencial 2026</span><span>${fmt(p.p26)}</span><span>Participación 2023</span><span>${pct(p.p23?p.s23/p.p23:null)}</span><span>No votaron 2023</span><span>${fmt((p.p23||0)-p.s23)}</span><span>Pacto Concejo 2023</span><span>${fmt(p.pac23)} · ${pct(p.cv23?p.pac23/p.cv23:null)}</span><span>Ganador Alcaldía 2023</span><span>${pct(p.s23?p.vas23/p.s23:null,0)}</span><span>Votantes nuevos 23-26</span><span>${(p.p26-(p.p23||0)>0?'+':'')+fmt(p.p26-(p.p23||0))}</span></div>
+ <div class="act"><b>Qué hacer aquí (${camp==='A'?'Alcaldía':'lista'}):</b> ${ACT[camp][t]}</div>`;
+ document.querySelectorAll('.rank li').forEach(li=>li.classList.toggle('on',li.dataset.id===p.id));
+}
+function drawRank(){
+ const m=M[metric],ps=D.puestos.filter(p=>p.z!=='CARCEL').sort((a,b)=>(m.v(b)??-1e9)-(m.v(a)??-1e9));
+ $('#rkTitle').innerHTML='Puestos por '+esc(lc(m.l))+' '+ib(metric);
+ $('#rank').innerHTML=ps.map((p,i)=>{const t=tipo(p);return `<li data-id="${p.id}"><span class="n">${i+1}</span><span class="nm" title="${esc(nice(p.n))}"><i class="sw" style="background:${TY[t].c}" title="${TY[t].n}"></i>${esc(nice(p.n))} <span class="n">${esc(zn(p))}</span></span><span class="v">${esc(m.f(m.v(p)))}</span></li>`}).join('');
+ $('#rank').querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>detail(D.puestos.find(p=>p.id===li.dataset.id))));
+}
+function drawRural(){
+ const ru=D.puestos.filter(p=>p.z==='RURAL').sort((a,b)=>b.p26-a.p26),ks=['pot26','part23','abst23','pacp','vas'];
+ const dom={};ks.forEach(k=>{const v=ru.map(M[k].v);dom[k]=[Math.min(...v),Math.max(...v)]});
+ $('#ruTab').innerHTML=`<tr><th>Puesto</th>${ks.map(k=>`<th>${M[k].l.replace(' 2023','').replace(' 2026','')}</th>`).join('')}<th>Tipo</th></tr>`+ru.map(p=>`<tr><td title="${esc(nice(p.n))}">${esc(p.lab.replace('Corregimiento ','').replace('Correg ',''))}<small style="display:block;color:var(--mute);max-width:170px;overflow:hidden;text-overflow:ellipsis">${esc(nice(p.n))}</small></td>${ks.map(k=>{const v=M[k].v(p),t=(v-dom[k][0])/(dom[k][1]-dom[k][0]||1);return `<td class="h" style="background:${col(t)};color:${inkOn(t)}">${esc(M[k].f(v))}</td>`}).join('')}<td><span class="tag" style="background:${TY[tipo(p)].c};color:${TY[tipo(p)].k}">${TY[tipo(p)].n}</span></td></tr>`).join('');
+}
+function renderMapUI(){
+ $('#modes').innerHTML=MODES.map(m=>`<button data-m="${m[0]}" aria-pressed="${m[0]===mode}">${m[1]}</button>`).join('');
+ $('#modes').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;renderMap()});
+ $('#metrics').innerHTML='<span class="lbl">Variable</span>'+ORDER[camp].map(k=>`<button class="c" data-k="${k}" aria-pressed="${k===metric}">${M[k].l}</button>`).join('')+ib(metric);
+ $('#metrics').querySelectorAll('button.c').forEach(b=>b.onclick=()=>{metric=b.dataset.k;renderMap()});
+ $('#metrics').style.opacity=mode==='tipo'?.45:1;
+}
+function renderMap(){renderMapUI();const m=M[metric];
+ $('#mapTitle').textContent=mode==='tipo'?'Mapa de estrategia: qué tarea toca en cada zona':'Mapa de calor: '+lc(m.l);
+ $('#mapSub').textContent=mode==='tipo'?'Cada zona toma el color del tipo de su puesto más cercano. Naranja es donde más rinde movilizar.':m.d;
+ drawMap();drawRank();if(sel){const p=D.puestos.find(q=>q.id===sel);if(p)detail(p)}}
+
+/* ---------- dispersión ---------- */
+function drawScatter(){
+ const el=$('#scatter'),Wd=el.clientWidth,H=el.clientHeight,ml=50,mr=14,mt=14,mb=42;
+ const ps=D.puestos.filter(p=>p.z!=='CARCEL'&&p.p23);const X=p=>p.s23/p.p23,Y=p=>p.pac23/p.cv23;
+ const x0=.44,x1=.94,y0=0,y1=.095,sx=v=>ml+(v-x0)/(x1-x0)*(Wd-ml-mr),sy=v=>H-mb-(v-y0)/(y1-y0)*(H-mt-mb);
+ const rmax=Math.max(...ps.map(p=>p.p26));
+ let s=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Participación contra porcentaje Pacto por puesto">`;
+ [['B',MED_T,x1,MED_P,y1],['D',x0,MED_T,MED_P,y1],['P',MED_T,x1,y0,MED_P],['A',x0,MED_T,y0,MED_P]].forEach(([k,a,b,c,d])=>{s+=`<rect x="${sx(a)}" y="${sy(d)}" width="${sx(b)-sx(a)}" height="${sy(c)-sy(d)}" fill="${TY[k].c}" fill-opacity=".14"/>`});
+ [.5,.6,.7,.8,.9].forEach(v=>{s+=`<text x="${sx(v)}" y="${H-mb+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${v*100} %</text>`});
+ [0,.02,.04,.06,.08].forEach(v=>{s+=`<line x1="${ml}" x2="${Wd-mr}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${sy(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v*100} %</text>`});
+ s+=`<line x1="${sx(MED_T)}" x2="${sx(MED_T)}" y1="${mt}" y2="${H-mb}" stroke="var(--ink)" stroke-dasharray="4 3"/><line x1="${ml}" x2="${Wd-mr}" y1="${sy(MED_P)}" y2="${sy(MED_P)}" stroke="var(--ink)" stroke-dasharray="4 3"/>`;
+ s+=`<text x="${(ml+Wd-mr)/2}" y="${H-6}" text-anchor="middle" font-size="12.5" fill="var(--mute)">Participación 2023 →</text><text transform="translate(13 ${(mt+H-mb)/2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="var(--mute)">% Pacto Concejo 2023 →</text>`;
+ [['Por despertar',x0,y1,'start'],['Bastión',x1,y1,'end'],['Por abrir',x0,y0,'start'],['Por persuadir',x1,y0,'end']].forEach(([t,x,y,a])=>{s+=`<text x="${sx(x)+(a==='start'?6:-6)}" y="${y===y1?sy(y)+16:sy(y)-8}" text-anchor="${a}" font-size="13" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--surf);stroke-width:4px">${t}</text>`});
+ ps.sort((a,b)=>b.p26-a.p26).forEach(p=>{const t=tipo(p);s+=`<circle cx="${sx(Math.min(x1,Math.max(x0,X(p))))}" cy="${sy(Y(p))}" r="${(3+Math.sqrt(p.p26/rmax)*9).toFixed(1)}" fill="${TY[t].c}" stroke="#121C3B" stroke-width="1" data-id="${p.id}"/>`});
+ s+='</svg>';el.innerHTML=s;
+ el.querySelectorAll('circle').forEach(c=>{const p=D.puestos.find(q=>q.id===c.dataset.id);c.onmousemove=e=>showTip(e,`<b>${esc(nice(p.n))}</b><br>${esc(zn(p))} · ${TY[tipo(p)].n}<br>Participación ${pct(X(p))} · Pacto ${pct(Y(p))}<br>Potencial 2026: ${fmt(p.p26)}`);c.onmouseleave=hideTip});
+}
+function drawTypes(){
+ const ps=D.puestos.filter(p=>p.z!=='CARCEL');
+ $('#types').innerHTML=['D','B','P','A'].map(k=>{const g=ps.filter(p=>tipo(p)===k);return `<div class="ty"><h4><i class="sw" style="background:${TY[k].c};outline:1px solid #121C3B33"></i>${TY[k].n}</h4><div class="nums">${g.length} puestos · ${fmt(g.reduce((s,p)=>s+p.p26,0))} habilitados · ${fmt(g.reduce((s,p)=>s+Math.max(0,p.p23-p.s23),0))} no votaron · ${fmt(g.reduce((s,p)=>s+p.pac23,0))} votos Pacto</div><p>${ACT[camp][k]}</p></div>`}).join('');
+}
+function drawCards(){
+ const ps=D.puestos;$('#cTitle').textContent=camp==='A'?'Lectura por comuna para la Alcaldía':'Lectura por comuna para la lista de delegados';
+ $('#cards').innerHTML=Object.keys(CARDS).map(z=>{const g=ps.filter(p=>p.z===z),c=CARDS[z],pot=D.com.pot,gr=pot.congreso_2026[z]/pot.territoriales_2015[z]-1;
+  const vals=[[fmt(g.reduce((s,p)=>s+p.p26,0)),'habilitados 2026',null],[pct(M.part23.a(g),0),'votó 2023',(M.part23.a(g)-.6)/.16],[pct(M.pacp.a(g),1),'Pacto 2023',M.pacp.a(g)/.05],[(gr>0?'+':'')+Math.round(gr*100)+' %','censo 15-26',(gr+.1)/.7]];
+  return `<div class="panel card"><h3>${CN[z]}<span class="role">${c[0]}</span></h3><div class="mini">${vals.map(v=>`<div style="background:${v[2]==null?'var(--chip)':col(v[2])};color:${v[2]==null?'var(--ink)':inkOn(v[2])}"><b>${v[0]}</b><span>${v[1]}</span></div>`).join('')}</div><p>${c[1]}</p><p><b>${camp==='A'?'Alcaldía':'Lista'}:</b> ${camp==='A'?c[2]:c[3]}</p></div>`}).join('');
+}
+
+/* ---------- tendencia y matrices ---------- */
+const TREND=[['Petro, 2.ª vuelta 2022','Presidencia · Vanguardia',70764,'p'],['Alcaldía 2023, Colombia Humana','Territorial · Registraduría MMV',1020,'t'],['Concejo 2023, lista Pacto','Territorial · Registraduría MMV',4111,'t'],['Asamblea 2023, lista Pacto','Territorial · Vanguardia',14839,'t'],['Consulta Pacto 2025, votantes','Interna · Enlace TV',31643,'i'],['Cámara 2026, Pacto Santander','Congreso · boletín RNEC',31400,'c'],['Senado 2026, Pacto','Congreso · boletín RNEC',35019,'c'],['Cepeda, 1.ª vuelta 2026','Presidencia · boletín RNEC',69511,'p'],['Cepeda, 2.ª vuelta 2026','Presidencia · escrutinio',83663,'p']];
+const tc={p:'var(--pres)',t:'#FF6A1A',i:'#9AA4C4',c:'#6F7BA0'},tmax=83663;
+$('#trend').innerHTML=TREND.map(t=>`<div class="br"><span class="t">${t[0]}<small>${t[1]}</small></span><span class="tr"><i style="width:${(t[2]/tmax*100).toFixed(1)}%;background:${tc[t[3]]}"></i></span><span class="val">${fmt(t[2])}</span></div>`).join('')+`<div class="legend" style="margin-top:6px"><span><i class="sw" style="background:var(--pres)"></i>Presidencia</span><span><i class="sw" style="background:#6F7BA0"></i>Congreso</span><span><i class="sw" style="background:#9AA4C4"></i>Consulta interna</span><span><i class="sw" style="background:#FF6A1A"></i>Territorial</span></div><p class="sub" style="font-size:14px;margin-top:4px"><b style="color:var(--ink)">Lectura:</b> el votante progresista de Barrancabermeja existe y es mayoría en lo nacional, pero en 2023 votó por otras opciones en lo local. La Alcaldía se gana si la candidatura logra que ese votante la vea como su opción también en la ciudad. Telepetróleo da «cerca de 65.000» para Petro 2022; se usa la cifra de Vanguardia.</p>`;
+function heat(){
+ const Z=['C1','C2','C3','C4','C5','C6','C7','RURAL'],part=D.com.part,ks=Object.keys(part),vals=[];
+ ks.forEach(k=>Z.forEach(z=>vals.push(part[k][z].suf/part[k][z].pot)));const lo=Math.min(...vals),hi=Math.max(...vals);
+ let h=`<tr><th></th>${Z.map(z=>`<th>${z==='RURAL'?'Rural':z.replace('C','C ')}</th>`).join('')}<th>Total</th></tr>`;
+ ks.forEach(k=>{const tot=Object.values(part[k]).reduce((a,b)=>({suf:a.suf+b.suf,pot:a.pot+b.pot}),{suf:0,pot:0});h+=`<tr><th>${esc(k)}</th>${Z.map(z=>{const v=part[k][z].suf/part[k][z].pot,t=(v-lo)/(hi-lo);return `<td style="background:${col(t)};color:${inkOn(t)}">${(v*100).toFixed(0)}</td>`}).join('')}<td style="background:var(--chip)">${(tot.suf/tot.pot*100).toFixed(0)}</td></tr>`});
+ $('#hmPart').innerHTML=h;
+ const pot=D.com.pot,a=pot.territoriales_2015,b=pot.congreso_2026,yl={territoriales_2015:'2015',congreso_2018:'2018',territoriales_2019:'2019',congreso_2022:'2022',territoriales_2023:'2023',congreso_2026:'2026'};
+ const g=Z.map(z=>b[z]/a[z]-1),glo=Math.min(...g),ghi=Math.max(...g);
+ let q=`<tr><th></th>${Z.map(z=>`<th>${z==='RURAL'?'Rural':z.replace('C','C ')}</th>`).join('')}</tr>`;
+ Object.keys(pot).forEach(y=>{q+=`<tr><th>${yl[y]}</th>${Z.map(z=>`<td style="background:var(--chip);font-weight:500">${(pot[y][z]/1000).toLocaleString('es-CO',{maximumFractionDigits:1})} mil</td>`).join('')}</tr>`});
+ q+=`<tr><th>Cambio 2015-26</th>${Z.map((z,i)=>{const t=(g[i]-glo)/(ghi-glo);return `<td style="background:${col(t)};color:${inkOn(t)}">${g[i]>0?'+':''}${(g[i]*100).toFixed(0)} %</td>`}).join('')}</tr>`;
+ $('#hmPot').innerHTML=q;
+}
+
+/* ---------- mesas ---------- */
+const MM={part:{l:'Participación',v:x=>x.c?x.s/x.c:null,f:n=>pct(n,0),agg:ms=>{const a=ms.reduce((s,x)=>s+x.s,0),b=ms.reduce((s,x)=>s+(x.c||0),0);return b?a/b:null}},
+ pac:{l:'% Pacto Concejo',v:x=>x.cv?x.pac/x.cv:null,f:n=>pct(n,1),agg:ms=>{const a=ms.reduce((s,x)=>s+x.pac,0),b=ms.reduce((s,x)=>s+x.cv,0);return b?a/b:null}},
+ vas:{l:'% ganador Alcaldía',v:x=>x.s?x.v/x.s:null,f:n=>pct(n,0),agg:ms=>{const a=ms.reduce((s,x)=>s+x.v,0),b=ms.reduce((s,x)=>s+x.s,0);return b?a/b:null}}};
+function drawMesas(){
+ const mm=MM[mMetric];
+ $('#mMetric').innerHTML=Object.keys(MM).map(k=>`<button class="c" data-k="${k}" aria-pressed="${k===mMetric}">${MM[k].l}</button>`).join('')+ib('m_'+mMetric);
+ $('#mMetric').querySelectorAll('button.c').forEach(b=>b.onclick=()=>{mMetric=b.dataset.k;drawMesas()});
+ const vs=D.mesas.map(mm.v).filter(v=>v!=null).sort((a,b)=>a-b),lo=vs[Math.floor(vs.length*.02)],hi=vs[Math.floor(vs.length*.98)];
+ $('#mLo').textContent=mm.f(lo)+' o menos';$('#mHi').textContent=mm.f(hi)+' o más';
+ const by={};D.mesas.forEach(x=>(by[x.p]=by[x.p]||[]).push(x));let h='',last='';
+ D.puestos.filter(p=>by[p.id]).forEach(p=>{const g=p.z==='RURAL'?'Rural':CN[p.z];if(g!==last){h+=`<div class="cgrp">${esc(g)}</div>`;last=g}
+  const ms=by[p.id];h+=`<div class="mrow"><span class="nm" title="${esc(nice(p.n))}"><i class="sw" style="background:${TY[tipo(p)].c}"></i>${esc(nice(p.n))}</span><span class="cells">${ms.map(x=>{const v=mm.v(x);return `<i style="background:${col(v==null?null:(v-lo)/(hi-lo))}" data-t="${esc('Mesa '+x.m+' · '+mm.l+': '+mm.f(v)+' · votaron '+x.s+' de '+x.c+' · Pacto '+x.pac)}"></i>`}).join('')}</span><span class="v">${esc(mm.f(mm.agg(ms)))}</span></div>`});
+ $('#mesas').innerHTML=h;
+ $('#mesas').querySelectorAll('i[data-t]').forEach(c=>{c.onmousemove=e=>showTip(e,esc(c.dataset.t));c.onmouseleave=hideTip});
+}
+
+/* ---------- prioridad ---------- */
+const F={pot:['Potencial 2026',p=>p.p26,'pot26'],abst:['Abstención 2023',p=>Math.max(0,(p.p23||0)-p.s23),'abst23'],pac:['Votos Pacto 2023',p=>p.pac23,'pacv'],crec:['Votantes nuevos',p=>Math.max(0,p.p26-(p.p23||0)),'crec'],deb:['Ganador 2023 débil',p=>p.s23?1-p.vas23/p.s23:0,'vas']};
+const PRE={A:{pot:25,abst:35,pac:10,crec:10,deb:20},L:{pot:20,abst:10,pac:55,crec:5,deb:10}};
+function drawPrio(){
+ $('#prTitle').innerHTML=(camp==='A'?'Los 15 puestos donde más rinde trabajar para la Alcaldía':'Los 15 puestos donde construir la lista')+' '+ib('idx');
+ $('#prSub').textContent=camp==='A'?'Pesa más la abstención, el tamaño y la debilidad del ganador de 2023. Mueva los pesos para probar otra hipótesis; la tabla se reordena al instante.':'Pesa más el voto propio del Pacto, porque allí están los afiliados probables. Es un indicio, porque votan afiliados y no todo el censo.';
+ const ps=D.puestos.filter(p=>p.z!=='CARCEL'),mx={};Object.keys(F).forEach(k=>mx[k]=Math.max(...ps.map(F[k][1])));
+ const tw=Object.values(W).reduce((a,b)=>a+b,0)||1,sc=ps.map(p=>({p,s:Object.keys(F).reduce((s,k)=>s+W[k]*(F[k][1](p)/mx[k]),0)/tw})).sort((a,b)=>b.s-a.s),smax=sc[0].s;
+ $('#ptab').innerHTML=`<tr><th>#</th><th>Puesto</th><th>Tipo</th><th class="num">Índice</th><th class="num">Potencial</th><th class="num hide-s">No votaron</th><th class="num hide-s">Pacto</th><th class="hide-s">Qué hacer</th></tr>`+
+ sc.slice(0,15).map((x,i)=>{const t=tipo(x.p);return `<tr><td>${i+1}</td><td>${esc(nice(x.p.n))}<br><span class="pill">${esc(zn(x.p))}</span></td><td><span class="tag" style="background:${TY[t].c};color:${TY[t].k}">${TY[t].n}</span></td><td class="num">${(x.s/smax*100).toFixed(0)}</td><td class="num">${fmt(x.p.p26)}</td><td class="num hide-s">${fmt((x.p.p23||0)-x.p.s23)}</td><td class="num hide-s">${fmt(x.p.pac23)}</td><td class="hide-s" style="font-size:13px;color:var(--mute);max-width:280px">${ACT[camp][t]}</td></tr>`}).join('');
+}
+function weights(){
+ W={...PRE[camp]};
+ $('#wts').innerHTML=Object.keys(F).map(k=>`<div><label for="w_${k}"><span>${F[k][0]} ${ib(F[k][2])}</span><b id="wv_${k}">${W[k]}</b></label><input type="range" id="w_${k}" min="0" max="100" step="5" value="${W[k]}"></div>`).join('');
+ Object.keys(F).forEach(k=>$('#w_'+k).addEventListener('input',e=>{W[k]=+e.target.value;$('#wv_'+k).textContent=W[k];drawPrio()}));drawPrio();
+}
+function setCamp(c){camp=c;$('#cA').setAttribute('aria-pressed',c==='A');$('#cL').setAttribute('aria-pressed',c==='L');metric=ORDER[c][0];mMetric=c==='A'?'part':'pac';
+ renderCompass();renderMap();drawTypes();drawCards();drawMesas();weights();drawRural()}
+$('#cA').onclick=()=>setCamp('A');$('#cL').onclick=()=>setCamp('L');
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;urb=D.puestos.filter(p=>p.z.startsWith('C')&&p.z!=='CARCEL');heat();setCamp('A');drawScatter();
+ let tm;const ro=new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{drawMap();drawScatter()},120)});ro.observe($('#map'));
+}).catch(()=>{$('#detail').textContent='No se pudieron cargar los datos.'});
+}
+</script>
+
+</body></html>
