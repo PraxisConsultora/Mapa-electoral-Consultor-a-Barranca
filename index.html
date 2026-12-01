@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Barrancabermeja electoral</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,7 +148,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.mapgrid,.two,.compass,.quad{grid-template-columns:minmax(0,1fr)}#map{height:440px;min-height:0}}
 @media(max-width:600px){#map{height:320px}#scatter{height:360px}.types{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr) max-content}.br .tr{grid-column:1/3;grid-row:2}.mrow{grid-template-columns:minmax(0,1fr) 54px}.mrow .cells{grid-column:1/3;grid-row:2}table.pt{font-size:13px}.hide-s{display:none}}
 </style>
-</head><body>
+</head>
+<body>
+
 
 <header class="band hero">
  <div class="wrap">
@@ -171,7 +176,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band sec" style="padding-top:0"><div class="wrap">
  <h2 id="mapTitle">Mapa de calor</h2>
- <p class="sub" id="mapSub"></p>
+ <p class="sub" id="mapSub" style="background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:none"></p>
  <div class="ctrl" style="margin-top:14px"><span class="lbl">Vista</span><div class="seg" id="modes"></div><button class="i" data-i="vista" aria-label="Qué es cada vista">i</button></div>
  <div class="ctrl" id="metrics" style="margin-top:10px" role="group" aria-label="Variable del mapa"></div>
  <div class="mapgrid">
@@ -226,7 +231,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <h2>Mesa por mesa: las 593 mesas de 2023</h2>
  <p class="sub">Cada cuadro es una mesa. Úselo para asignar testigos y para ver, dentro de un mismo colegio, en qué mesas se concentra el voto o la abstención.</p>
  <div class="ctrl" id="mMetric" style="margin-top:14px" role="group" aria-label="Variable por mesa"></div>
- <div class="legend" style="margin-top:10px"><span id="mLo"></span><span class="ramp" id="mRamp"></span><span id="mHi"></span></div>
+ <p class="sub" id="mHow" style="font-size:14px"></p><div class="legend" style="margin-top:10px"><span id="mLo"></span><span class="ramp" id="mRamp"></span><span id="mHi"></span></div>
  <div class="panel mesas" id="mesas" style="margin-top:10px"></div>
 </div></section>
 
@@ -282,7 +287,7 @@ const INFO={
  k_con:'<b>Consulta del Pacto, octubre 2025</b><br>31.643 personas votaron en Barrancabermeja la consulta al Senado del Pacto; 17.255 lo hicieron por Laura Ahumada. Es lo más parecido a un censo de la militancia activa del partido en la ciudad.<br><em>Fuente:</em> Enlace Televisión.',
  k_pac:'<b>Piso territorial del Pacto</b><br>Votos de la lista del Pacto Histórico al Concejo en octubre de 2023: 3,3 % de los votos válidos. Es el voto de marca del partido en lo local. Es el piso desde el que arranca cualquier campaña territorial del Pacto.<br><em>Fuente:</em> resultados por mesa MMV 2023, Registraduría.',
  k_abs:'<b>Abstención territorial</b><br>Habilitados que no votaron en las territoriales de 2023 (187.483 habilitados, 132.133 votantes). Es la reserva de votos más grande, aunque una parte es censo desactualizado: personas que se mudaron o fallecieron.',
- vista:'<b>Superficie de calor</b>: interpola entre los puestos para dibujar un continuo. Para porcentajes promedia los puestos cercanos; para cantidades suma su peso. <br><b>Por puesto</b>: cada zona toma el color del puesto más cercano (área de influencia).<br><b>Por comuna</b>: un color por comuna con el total de sus puestos.<br><b>Estrategia</b>: colorea por el tipo de puesto (bastión, por despertar, por persuadir, por abrir).',
+ vista:'<b>Dónde trabajar primero</b>: mapa de calor del índice de prioridad de la campaña elegida.<br><b>Mapa de calor por variable</b>: un dato a la vez (participación, abstención, voto Pacto…). Para porcentajes promedia los puestos cercanos; para cantidades suma su peso.<br><b>Por comuna</b>: un color por comuna con el total de sus puestos.<br><b>Tipo de tarea</b>: colorea por el tipo de puesto (bastión, por despertar, por persuadir, por abrir).',
  pot26:'<b>Potencial 2026</b><br>Habilitados del puesto en el censo de Congreso 2026. Dice dónde está la gente, no cómo vota.',
  crec:'<b>Votantes nuevos 2023 a 2026</b><br>Cambio de habilitados del puesto entre las territoriales 2023 y el Congreso 2026. Positivo: llegaron inscritos nuevos. Negativo: la Registraduría movió mesas a otro puesto. Señala barrios en expansión, con votantes sin lealtades formadas.',
  part23:'<b>Participación 2023</b><br>Votantes sobre habilitados del puesto en las territoriales de octubre de 2023, la elección más parecida a la de 2027. Mediana de la ciudad: 73,3 %.',
@@ -316,32 +321,32 @@ const ACT={A:{B:'Cuidar el voto: testigos en todas las mesas, red de multiplicad
 
 /* ---------- análisis por campaña ---------- */
 const AN={
-A:{bt:'Brújula para la Alcaldía: dónde se gana 2027',bs:'Lectura experta de Praxis a partir de los datos. Lo que sigue orienta el trabajo de campo; las alianzas son decisión de la jefatura política.',
- f:[['El voto que decide no es el voto de marca','El Pacto sacó <b>4.111</b> votos al Concejo en 2023 y el ganador de la Alcaldía, <b>72.593</b>. Con el voto propio del partido no alcanza: la candidatura necesita sumar a los 83.663 que votaron por Cepeda, que no votaron por el Pacto en lo local.'],
-  ['La mitad de la tarea está en 20 puestos','Los 20 puestos «por despertar» (Pacto por encima de la mediana y participación por debajo) suman <b>82.206 habilitados</b>, <b>28.769 abstencionistas</b> (52 % de toda la abstención) y la mitad del voto Pacto 2023. Es el territorio de mayor rendimiento.'],
-  ['La Comuna 2 es la gran reserva, con una advertencia','Es la que menos vota en todas las elecciones (61,8 % en 2023) y concentra <b>10.317</b> abstencionistas, casi 1 de cada 5. Pero es la única comuna cuyo censo cayó desde 2015 (−7 %): parte de esa abstención son personas que ya no viven allí. Hay que verificar con líderes antes de invertir.'],
-  ['La ciudad nueva no tiene dueño todavía','Comuna 7, Comuna 6 y la zona rural sumaron <b>19.708</b> de los 26.909 inscritos nuevos desde 2015. Son también donde más pesó el ganador de 2023 (62 % en C6 y C7). Requieren persuasión con agenda de ciudad, no solo movilización.'],
-  ['Donde el ganador de 2023 fue más débil, hay espacio','En Comuna 1, Comuna 2 y la zona rural el ganador quedó cerca del 50 %, frente al 62 % de C6 y C7. Son los puntos de entrada más baratos para una candidatura nueva.']],
- fo:[['Puestos «por despertar» de Comuna 2 y Comuna 1','IE Infantas, Galán, Inst. Tec. Industrial, Primero de Mayo: movilización y puerta a puerta.'],['Comuna 3, la más grande','29.661 habilitados. Las Bethlemitas (2.294 abstencionistas) y La Libertad: movilizar y persuadir.'],['Comuna 5 como base','Mayor participación urbana (74 %) y mayor voto Pacto: testigos y multiplicadores para irradiar.'],['Comuna 6 y Comuna 7','Camilo Torres es la mayor abstención de la ciudad (3.031). Persuasión frente a la estructura del ganador.'],['El Centro y corregimientos','11.733 habilitados en las dos sedes de El Centro, 74 % de participación: presencia física y logística.']]},
-L:{bt:'Brújula para la lista de delegados: dónde está el partido',bs:'En la elección de delegados votan afiliados, no todo el censo. Los datos electorales sirven como mapa de dónde están los simpatizantes del Pacto.',
- f:[['El voto propio del Pacto está concentrado','Comuna 5, Comuna 1 y Comuna 2 reúnen el <b>55 %</b> del voto Pacto al Concejo 2023 con el 42 % del potencial. Ahí están los simpatizantes más probables para afiliar y movilizar.'],
-  ['Comuna 5 es el núcleo','Tiene el mayor voto Pacto (<b>858</b>) y la mayor proporción (4,7 %). Allí están los tres puestos más fuertes de la ciudad: Mary Villamizar (9,2 %), Santana (6,7 %) y Chico (5,2 %).'],
-  ['La consulta de 2025 mostró una base grande y disputada','<b>31.643</b> personas votaron la consulta del Pacto en Barrancabermeja y <b>17.255</b> lo hicieron por Laura Ahumada. La lista compite en un espacio donde ese sector pesa mucho: alianza o diferenciación es una decisión política de la jefatura.'],
-  ['Simpatía que no participa','IE Infantas, UIS e Inst. Tec. Industrial tienen Pacto por encima del 4 % pero participación de 55 a 69 %. Son puestos para jornadas de afiliación y convocatoria directa.'],
-  ['La lista debe sumar a la Alcaldía, no competir con ella','Los puestos núcleo de la lista son también «bastiones» o «por despertar» de la Alcaldía. Cada afiliado activado es un testigo y un multiplicador para 2027.']],
- fo:[['Comuna 5','Santana, Divino Niño, Mary Villamizar, 26 de Marzo: afiliación y candidatos a delegado.'],['Comuna 1','Intecoba y Primero de Mayo: segundo núcleo, 742 votos Pacto.'],['Comuna 2','IE Infantas y Liceo Nueva Generación: simpatía alta, participación baja.'],['Comuna 3','596 votos Pacto en la comuna más grande: cultivar referentes.'],['Rural, C6 y C7','Voto Pacto bajo (1,6 a 2,9 %): presencia mínima para la lista.']]}};
+A:{bt:'Brújula para la Alcaldía: dónde se gana 2027',bs:'Cinco ideas que salen de los datos y cinco frentes de trabajo en orden. Orientan el trabajo de campo; las alianzas las decide la jefatura política.',
+ f:[['El voto de partido no alcanza','En 2023 el Pacto sacó <b>4.111</b> votos al Concejo. El alcalde ganó con <b>72.593</b>. Pero en 2026, <b>83.663</b> personas de la ciudad votaron por Cepeda. La campaña tiene que ir por esa gente: ya votó progresista, pero no por el Pacto en lo local.'],
+  ['La mitad de la tarea está en 20 puestos','Hay 20 puestos donde el Pacto tiene apoyo pero la gente vota poco. Ahí están <b>28.769</b> personas que no votaron en 2023: <b>52 de cada 100</b> abstencionistas de la ciudad. Es donde más rinde cada hora de trabajo.'],
+  ['Comuna 2: la gran reserva, con cuidado','Es la comuna que menos vota: en 2023 votaron <b>62 de cada 100</b> inscritos. Tiene <b>10.317</b> personas que no votaron. Ojo: su censo bajó desde 2015, así que parte de esa gente ya no vive allí. Hay que confirmarlo con líderes antes de invertir.'],
+  ['Los barrios nuevos no tienen dueño','La Comuna 7, la Comuna 6 y la zona rural recibieron <b>19.708</b> de los 26.909 inscritos nuevos desde 2015. Allí el alcalde de 2023 sacó <b>62 de cada 100</b> votos. Hay que convencer con propuestas de ciudad, no solo movilizar.'],
+  ['Donde el alcalde ganó apenas, hay espacio','En la Comuna 1, la Comuna 2 y lo rural, el alcalde de 2023 sacó cerca de <b>la mitad</b> de los votos; en C6 y C7, 62 de cada 100. Son las puertas de entrada más baratas para una candidatura nueva.']],
+ fo:[['Puestos «por despertar» de Comuna 2 y Comuna 1','IE Infantas, Galán, Inst. Tec. Industrial, Primero de Mayo: puerta a puerta y movilización.'],['Comuna 3, la más grande','29.661 inscritos. Las Bethlemitas (2.294 que no votaron) y La Libertad: movilizar y convencer.'],['Comuna 5 como base','La que más vota en lo urbano (74 de cada 100) y la de más voto Pacto: testigos y multiplicadores.'],['Comuna 6 y Comuna 7','Camilo Torres tiene la mayor abstención de la ciudad (3.031). Convencer frente a la estructura del alcalde.'],['El Centro y corregimientos','11.733 inscritos en las dos sedes de El Centro, donde votan 74 de cada 100: presencia física y logística.']]},
+L:{bt:'Brújula para la lista de delegados: dónde está el partido',bs:'En la elección de delegados votan afiliados, no toda la ciudad. Los datos sirven para saber dónde viven los simpatizantes del Pacto.',
+ f:[['El voto del Pacto está concentrado','De cada 100 votos que sacó el Pacto al Concejo en 2023, <b>55</b> salieron de la Comuna 5, la Comuna 1 y la Comuna 2. Esas tres comunas tienen solo 42 de cada 100 inscritos. Ahí están los simpatizantes más fáciles de afiliar.'],
+  ['La Comuna 5 es el corazón','Tiene más votos del Pacto que ninguna otra (<b>858</b>): casi <b>5 de cada 100</b> votos de la comuna. Allí están los tres puestos más fuertes: Mary Villamizar (9 de cada 100), Santana (7) y Chico (5). La media de la ciudad es 3.'],
+  ['La consulta de 2025 mostró una base grande y disputada','<b>31.643</b> personas votaron la consulta del Pacto en Barrancabermeja y <b>17.255</b> lo hicieron por Laura Ahumada. Ese sector pesa mucho: aliarse o diferenciarse lo decide la jefatura.'],
+  ['Simpatía que no sale a votar','En IE Infantas, UIS e Inst. Tec. Industrial el Pacto saca más de 4 de cada 100 votos, pero solo vota entre 55 y 69 de cada 100 inscritos. Son puestos para jornadas de afiliación y convocatoria directa.'],
+  ['La lista debe sumar a la Alcaldía, no competir con ella','Los puestos fuertes de la lista son también puestos clave de la Alcaldía. Cada afiliado activado es un testigo y un multiplicador para 2027.']],
+ fo:[['Comuna 5','Santana, Divino Niño, Mary Villamizar, 26 de Marzo: afiliación y candidatos a delegado.'],['Comuna 1','Intecoba y Primero de Mayo: segundo núcleo, 742 votos Pacto.'],['Comuna 2','IE Infantas y Liceo Nueva Generación: mucho apoyo, poca participación.'],['Comuna 3','596 votos Pacto en la comuna más grande: cultivar referentes.'],['Rural, C6 y C7','El Pacto saca entre 2 y 3 de cada 100 votos: presencia mínima para la lista.']]}};
 
 /* ---------- fichas por comuna ---------- */
-const CARDS={C1:['Bastión secundario','Uno de los puntos más débiles del ganador 2023 (50 %).','Primero de Mayo combina 5,1 % Pacto y 63,6 % de participación: es el puesto «por despertar» más claro de la comuna. Puerta a puerta y testigos.','Segundo núcleo del Pacto: Intecoba (179 votos) y Primero de Mayo (129). Afiliación y candidatos a delegado.'],
-C2:['Reserva de abstención','Vota poco en todas las elecciones; censo en caída (−7 % desde 2015).','Mayor bolsa de abstención (10.317). Priorizar IE Infantas, Galán e Inst. Tec. Industrial, y depurar con líderes quién sigue viviendo en el barrio antes de invertir en transporte.','Segundo % Pacto de la ciudad (4,1 %). UIS e Inst. Tec. Industrial tienen simpatía sin participación: jornadas de afiliación.'],
-C3:['La más grande, en disputa','29.661 habilitados, el 15,5 % de la ciudad.','Decide por tamaño. Las Bethlemitas tiene 2.294 abstencionistas con 63,5 % de participación. Mezclar movilización con persuasión; el ganador 2023 sacó 57 %.','Voto Pacto medio (596). Cultivar referentes en La Libertad y La Belén.'],
-C4:['Disputa media','Crecimiento moderado (+7 %).','El Castillo es el puesto más grande de la comuna (7.030 habilitados) y suma 2.037 abstencionistas. Real de Mares es el que más inscritos ganó (+685).','Prioridad media-baja (2,8 % Pacto).'],
-C5:['Bastión del Pacto','Mayor participación urbana (74 %) y mayor voto Pacto (858).','Base de operación: testigos, multiplicadores y punto de irradiación hacia C1 y C6. Cuidar el voto antes que buscarlo.','Núcleo de la lista: Santana (233 votos), Divino Niño (154), Mary Villamizar (9,2 %).'],
-C6:['Territorio del ganador 2023','62 % para el ganador; +40 % de inscritos desde 2015.','Camilo Torres, el puesto más grande de la ciudad, tiene la mayor abstención (3.031) y es «por despertar»: movilizar allí. En el resto, persuasión con agenda de ciudad y voceros del barrio.','Prioridad baja para la lista (2,9 % Pacto).'],
-C7:['Ciudad nueva','La que más crece: +59 % desde 2015.','Votantes recientes, sin lealtades formadas y con fuerte presencia del ganador 2023 (62 %). Mensaje de futuro y servicios; Ciudadela Educativa concentra el volumen.','Voto Pacto más bajo de lo urbano (2,4 %). Mínima.'],
-RURAL:['Rural: vota mucho, Pacto ausente','74 % de participación; +54 % de inscritos desde 2015.','El Centro (dos sedes, 11.733 habilitados) pesa como una comuna. Requiere presencia física, logística de transporte y alianzas con juntas de acción comunal.','Voto Pacto 1,6 %. Fuera de foco para la lista.']};
+const CARDS={C1:['Bastión secundario','Aquí el alcalde de 2023 sacó apenas la mitad de los votos.','Primero de Mayo: el Pacto saca 5 de cada 100 votos, pero solo votan 64 de cada 100 inscritos. Es el puesto «por despertar» más claro de la comuna. Puerta a puerta y testigos.','Segundo núcleo del Pacto: Intecoba (179 votos) y Primero de Mayo (129). Afiliación y candidatos a delegado.'],
+C2:['Reserva de abstención','Vota poco en todas las elecciones, y tiene 7 de cada 100 inscritos menos que en 2015.','La mayor bolsa de gente que no vota (10.317). Priorizar IE Infantas, Galán e Inst. Tec. Industrial, y confirmar con líderes quién sigue viviendo en el barrio antes de invertir en transporte.','Segunda comuna en voto Pacto (4 de cada 100 votos). UIS e Inst. Tec. Industrial tienen simpatía que no vota: jornadas de afiliación.'],
+C3:['La más grande, en disputa','29.661 inscritos: 15 de cada 100 de la ciudad.','Decide por tamaño. Las Bethlemitas tiene 2.294 personas que no votaron (votan 64 de cada 100). Mezclar movilización y persuasión; el alcalde de 2023 sacó 57 de cada 100.','Voto Pacto medio (596). Cultivar referentes en La Libertad y La Belén.'],
+C4:['Disputa media','Creció poco: 7 inscritos más por cada 100 desde 2015.','El Castillo es el puesto más grande de la comuna (7.030 inscritos) y suma 2.037 que no votaron. Real de Mares es el que más inscritos ganó (+685).','Prioridad media-baja (el Pacto saca 3 de cada 100 votos).'],
+C5:['Bastión del Pacto','La que más vota en lo urbano (74 de cada 100) y la de más voto Pacto (858).','Base de operación: testigos, multiplicadores y punto de partida hacia C1 y C6. Cuidar el voto antes que buscarlo.','Núcleo de la lista: Santana (233 votos), Divino Niño (154), Mary Villamizar (9 de cada 100 votos).'],
+C6:['Territorio del alcalde de 2023','Él sacó 62 de cada 100 votos; los inscritos crecieron 40 de cada 100 desde 2015.','Camilo Torres, el puesto más grande de la ciudad, tiene la mayor abstención (3.031) y es «por despertar»: movilizar allí. En el resto, convencer con agenda de ciudad y voceros del barrio.','Prioridad baja para la lista (el Pacto saca 3 de cada 100 votos).'],
+C7:['Ciudad nueva','La que más crece: 59 inscritos más por cada 100 desde 2015.','Votantes recientes, sin lealtades formadas, donde el alcalde de 2023 sacó 62 de cada 100. Mensaje de futuro y servicios; Ciudadela Educativa concentra el volumen.','El voto Pacto más bajo de lo urbano (2 de cada 100). Mínima.'],
+RURAL:['Rural: vota mucho, Pacto ausente','Votan 74 de cada 100; los inscritos crecieron 54 de cada 100 desde 2015.','El Centro (dos sedes, 11.733 inscritos) pesa como una comuna. Requiere presencia física, transporte y alianzas con juntas de acción comunal.','El Pacto saca menos de 2 de cada 100 votos. Fuera de foco para la lista.']};
 
-let D,camp='A',metric='part23',mode='surf',mMetric='part',W={},sel=null,urb=[],geoP=null;
+let D,camp='A',metric='part23',mode='prio',mMetric='part',W={},sel=null,urb=[],geoP=null;
 const M={
  part23:{l:'Participación 2023',rate:1,v:p=>p.p23?p.s23/p.p23:null,f:pct,a:ps=>ps.reduce((s,p)=>s+p.s23,0)/ps.reduce((s,p)=>s+(p.p23||0),0),d:'Dónde se vota más y dónde menos en una elección local.'},
  abst23:{l:'Abstención 2023',rate:0,v:p=>Math.max(0,(p.p23||0)-p.s23),f:fmt,a:ps=>ps.reduce((s,p)=>s+Math.max(0,(p.p23||0)-p.s23),0),d:'Dónde están las personas habilitadas que no votaron en 2023.'},
@@ -351,7 +356,8 @@ const M={
  pot26:{l:'Potencial 2026',rate:0,v:p=>p.p26,f:fmt,a:ps=>ps.reduce((s,p)=>s+p.p26,0),d:'Dónde vive la mayor cantidad de votantes habilitados.'},
  crec:{l:'Votantes nuevos',rate:0,v:p=>p.p26-(p.p23||0),f:n=>(n>0?'+':'')+fmt(n),a:ps=>ps.reduce((s,p)=>s+p.p26-(p.p23||0),0),d:'Dónde llegaron inscritos nuevos entre 2023 y 2026.'}};
 const ORDER={A:['part23','abst23','vas','pacp','pot26','crec','pacv'],L:['pacp','pacv','part23','abst23','pot26','vas','crec']};
-const MODES=[['surf','Superficie de calor'],['vor','Por puesto'],['com','Por comuna'],['tipo','Estrategia']];
+const MODES=[['prio','Dónde trabajar primero'],['surf','Mapa de calor por variable'],['com','Por comuna'],['tipo','Tipo de tarea']];
+const p100=n=>n==null||isNaN(n)?'–':Math.round(n*100)+' de cada 100';
 
 function renderCompass(){
  const a=AN[camp];$('#bTitle').textContent=a.bt;$('#bSub').textContent=a.bs;
@@ -371,12 +377,16 @@ function project(){
 }
 const pathOf=g=>g.polys.map(r=>'M'+r.map(q=>proj.P(...q).map(v=>v.toFixed(1)).join(',')).join('L')+'Z').join('');
 function domain(vals){const v=vals.filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return [v[Math.floor(v.length*.05)],v[Math.ceil(v.length*.95)-1]]}
+function prioScores(){const ps=D.puestos.filter(p=>p.z!=='CARCEL'),mx={};Object.keys(F).forEach(k=>mx[k]=Math.max(...ps.map(F[k][1])));
+ const tw=Object.values(W).reduce((a,b)=>a+b,0)||1,sc=ps.map(p=>({p,s:Object.keys(F).reduce((s,k)=>s+W[k]*(F[k][1](p)/mx[k]),0)/tw})).sort((a,b)=>b.s-a.s),smax=sc[0].s;
+ sc.forEach((x,i)=>{x.s=x.s/smax;x.r=i+1});return sc}
 function drawMap(){
  project();const {Wd,H,P}=proj,m=M[metric],cv=$('#cv'),dpr=Math.min(2,devicePixelRatio||1);
  cv.width=Wd*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,Wd,H);
- const pts=urb.map(p=>{const[x,y]=P(p.lon,p.lat);return {p,x,y,v:m.v(p),t:tipo(p)}});
+ const SC=prioScores(),SM={};SC.forEach(x=>SM[x.p.id]=x);
+ const pts=urb.map(p=>{const[x,y]=P(p.lon,p.lat);return {p,x,y,v:mode==='prio'?SM[p.id].s:m.v(p),t:tipo(p),r:SM[p.id].r}});
  let lo,hi,leg='';
- const step=mode==='surf'?4:3,img=ctx.createImageData(Math.ceil(Wd/step),Math.ceil(H/step));
+ const step=mode==='tipo'?3:4,img=ctx.createImageData(Math.ceil(Wd/step),Math.ceil(H/step));
  const nearest=(x,y)=>{let b=null,bd=1e18;for(const q of pts){const d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;b=q}}return b};
  if(mode==='com'){
   const cvz={};['C1','C2','C3','C4','C5','C6','C7'].forEach(c=>cvz[c]=m.a(D.puestos.filter(p=>p.z===c)));
@@ -388,34 +398,40 @@ function drawMap(){
   leg=Object.keys(TY).map(k=>`<span><i class="sw" style="background:${TY[k].c}"></i>${TY[k].n}</span>`).join('')+ib('tipo');
  }else{
   let grid;
-  if(mode==='vor'){[lo,hi]=domain(pts.map(q=>q.v));grid=(x,y)=>nearest(x,y).v}
+  if(mode==='prio'){const vs=pts.map(q=>q.v);lo=Math.min(...vs);hi=Math.max(...vs);grid=(x,y)=>{let s=0,w=0;for(const q of pts){const d2=(q.x-x)**2+(q.y-y)**2+16;const ww=1/(d2*d2);s+=ww*q.v;w+=ww}return s/w}}
   else if(m.rate){[lo,hi]=domain(pts.map(q=>q.v));grid=(x,y)=>{let s=0,w=0;for(const q of pts){if(q.v==null)continue;const d2=(q.x-x)**2+(q.y-y)**2+16;const ww=1/(d2*d2);s+=ww*q.v;w+=ww}return s/w}}
   else{const bw=420/proj.mPerPx,b2=2*bw*bw;grid=(x,y)=>{let s=0;for(const q of pts){const d2=(q.x-x)**2+(q.y-y)**2;if(d2<9*b2)s+=Math.max(0,q.v)*Math.exp(-d2/b2)}return s};
    let mx=0;for(let j=0;j<img.height;j+=2)for(let i=0;i<img.width;i+=2)mx=Math.max(mx,grid(i*step,j*step));lo=0;hi=mx}
   for(let j=0;j<img.height;j++)for(let i=0;i<img.width;i++){const v=grid(i*step+step/2,j*step+step/2),c=rgb((v-lo)/(hi-lo||1)),o=(j*img.width+i)*4;img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=255}
   const dens=mode==='surf'&&!m.rate;
+  if(mode==='prio'){const ru=SC.filter(x=>x.r<=10&&x.p.z==='RURAL');leg=`<span>Menor prioridad</span><span class="ramp" style="background:${RAMP}"></span><span>Mayor prioridad</span>${ib('idx')}`+(ru.length?`<span>· Fuera del mapa, en lo rural: ${ru.map(x=>'#'+x.r+' '+esc(nice(x.p.n))).join(', ')}</span>`:'')}else
   leg=`<span>${dens?'Menor concentración':m.f(lo)}</span><span class="ramp" style="background:${RAMP}"></span><span>${dens?'Mayor concentración':m.f(hi)}</span><span>${mode==='surf'?(m.rate?'Interpolado entre puestos':'Densidad: suma de puestos cercanos'):'Valor del puesto más cercano'}</span>`;
  }
- if(mode==='tipo'||(mode!=='com')){const off=document.createElement('canvas');off.width=img.width;off.height=img.height;off.getContext('2d').putImageData(img,0,0);ctx.imageSmoothingEnabled=mode==='surf';ctx.drawImage(off,0,0,img.width*step,img.height*step);
+ if(mode==='tipo'||(mode!=='com')){const off=document.createElement('canvas');off.width=img.width;off.height=img.height;off.getContext('2d').putImageData(img,0,0);ctx.imageSmoothingEnabled=mode!=='tipo';ctx.drawImage(off,0,0,img.width*step,img.height*step);
   ctx.globalCompositeOperation='destination-in';ctx.fillStyle='#000';const all=new Path2D();D.geo.forEach(g=>all.addPath(new Path2D(pathOf(g))));ctx.fill(all);ctx.globalCompositeOperation='source-over'}
  $('#legend').innerHTML=leg;
  let s=`<g fill="none" stroke="var(--surf)" stroke-width="2.5">${D.geo.map(g=>`<path d="${pathOf(g)}"/>`).join('')}</g><g fill="none" stroke="#121C3B" stroke-opacity=".35" stroke-width=".8">${D.geo.map(g=>`<path d="${pathOf(g)}"/>`).join('')}</g>`;
- pts.forEach(q=>{s+=`<rect x="${(q.x-2).toFixed(1)}" y="${(q.y-2).toFixed(1)}" width="4" height="4" fill="#121C3B" stroke="#fff" stroke-width="1" transform="rotate(45 ${q.x.toFixed(1)} ${q.y.toFixed(1)})" ${sel===q.p.id?'stroke-width="2.5"':''}/>`});
+ if(mode==='prio'){}else pts.forEach(q=>{s+=`<rect x="${(q.x-2).toFixed(1)}" y="${(q.y-2).toFixed(1)}" width="4" height="4" fill="#121C3B" stroke="#fff" stroke-width="1" transform="rotate(45 ${q.x.toFixed(1)} ${q.y.toFixed(1)})" ${sel===q.p.id?'stroke-width="2.5"':''}/>`});
  const cvz={};['C1','C2','C3','C4','C5','C6','C7'].forEach(c=>cvz[c]=m.a(D.puestos.filter(p=>p.z===c)));
  D.geo.forEach(g=>{let cx=0,cy=0,n=0;g.polys[0].forEach(q=>{const[a,b]=P(...q);cx+=a;cy+=b;n++});const lab=g.c.replace('C','C ')+(mode==='com'?' · '+m.f(cvz[g.c]):'');s+=`<text x="${(cx/n).toFixed(0)}" y="${(cy/n).toFixed(0)}" text-anchor="middle" font-size="13" font-weight="700" fill="#121C3B" style="paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none">${esc(lab)}</text>`});
+ if(mode==='prio')pts.filter(q=>q.r<=10).sort((a,b)=>b.r-a.r).forEach(q=>{s+=`<g style="pointer-events:none"><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="11" fill="#121C3B" stroke="#fff" stroke-width="2"/><text x="${q.x.toFixed(1)}" y="${(q.y+4.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#C2F03A" font-family="Sora,sans-serif">${q.r}</text></g>`});
  const ov=$('#ov');ov.setAttribute('viewBox',`0 0 ${Wd} ${H}`);ov.innerHTML=s;
  const near=e=>{const r=ov.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=1e18;pts.forEach(q=>{const d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;b=q}});return bd<(60*60)?b.p:null};
- ov.onmousemove=e=>{const p=near(e);if(!p){hideTip();return}showTip(e,`<b>${esc(nice(p.n))}</b><br>${esc(zn(p))} · ${esc(TY[tipo(p)].n)}<br>${esc(m.l)}: <em>${esc(m.f(m.v(p)))}</em>`)};
+ ov.onmousemove=e=>{const p=near(e);if(!p){hideTip();return}showTip(e,`<b>${esc(nice(p.n))}</b><br>${esc(zn(p))} · ${esc(TY[tipo(p)].n)}<br>`+(mode==='prio'?`Prioridad: puesto <em>#${SM[p.id].r}</em> de 66 para la ${camp==='A'?'Alcaldía':'lista'}`:`${esc(m.l)}: <em>${esc(m.f(m.v(p)))}</em>`+(m.rate?` (${p100(m.v(p))})`:''))+`<br><span style="opacity:.8">Toque para ver qué hacer aquí</span>`)};
  ov.onmouseleave=hideTip;ov.onclick=e=>{const p=near(e);if(p)detail(p)};
 }
 function detail(p){
  sel=p.id;const t=tipo(p);
  $('#detail').innerHTML=`<h4>${esc(nice(p.n))}</h4><div style="color:var(--mute)">${esc(zn(p))} · puesto ${esc(p.id)} · ${p.me26} mesas</div><div style="margin-top:6px"><span class="tag" style="background:${TY[t].c};color:${TY[t].k}">${TY[t].n}</span></div><div class="dl">
- <span>Potencial 2026</span><span>${fmt(p.p26)}</span><span>Participación 2023</span><span>${pct(p.p23?p.s23/p.p23:null)}</span><span>No votaron 2023</span><span>${fmt((p.p23||0)-p.s23)}</span><span>Pacto Concejo 2023</span><span>${fmt(p.pac23)} · ${pct(p.cv23?p.pac23/p.cv23:null)}</span><span>Ganador Alcaldía 2023</span><span>${pct(p.s23?p.vas23/p.s23:null,0)}</span><span>Votantes nuevos 23-26</span><span>${(p.p26-(p.p23||0)>0?'+':'')+fmt(p.p26-(p.p23||0))}</span></div>
+ <span>Potencial 2026</span><span>${fmt(p.p26)}</span><span>Votaron en 2023</span><span>${p100(p.p23?p.s23/p.p23:null)}</span><span>No votaron 2023</span><span>${fmt((p.p23||0)-p.s23)}</span><span>Votos Pacto Concejo 2023</span><span>${fmt(p.pac23)}</span><span>…eso es, del total de votos</span><span>${p100(p.cv23?p.pac23/p.cv23:null)}</span><span>Votaron por el ganador 2023</span><span>${p100(p.s23?p.vas23/p.s23:null)}</span><span>Votantes nuevos 23-26</span><span>${(p.p26-(p.p23||0)>0?'+':'')+fmt(p.p26-(p.p23||0))}</span></div>
  <div class="act"><b>Qué hacer aquí (${camp==='A'?'Alcaldía':'lista'}):</b> ${ACT[camp][t]}</div>`;
  document.querySelectorAll('.rank li').forEach(li=>li.classList.toggle('on',li.dataset.id===p.id));
 }
 function drawRank(){
+ if(mode==='prio'){const sc=prioScores();
+  $('#rkTitle').innerHTML='Orden de prioridad para '+(camp==='A'?'la Alcaldía':'la lista')+' '+ib('idx');
+  $('#rank').innerHTML=sc.map(x=>{const p=x.p,t=tipo(p);return `<li data-id="${p.id}"><span class="n">${x.r}</span><span class="nm" title="${esc(nice(p.n))}"><i class="sw" style="background:${TY[t].c}" title="${TY[t].n}"></i>${esc(nice(p.n))} <span class="n">${esc(zn(p))}</span></span><span class="v">${Math.round(x.s*100)}</span></li>`}).join('');
+  $('#rank').querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>detail(D.puestos.find(p=>p.id===li.dataset.id))));return}
  const m=M[metric],ps=D.puestos.filter(p=>p.z!=='CARCEL').sort((a,b)=>(m.v(b)??-1e9)-(m.v(a)??-1e9));
  $('#rkTitle').innerHTML='Puestos por '+esc(lc(m.l))+' '+ib(metric);
  $('#rank').innerHTML=ps.map((p,i)=>{const t=tipo(p);return `<li data-id="${p.id}"><span class="n">${i+1}</span><span class="nm" title="${esc(nice(p.n))}"><i class="sw" style="background:${TY[t].c}" title="${TY[t].n}"></i>${esc(nice(p.n))} <span class="n">${esc(zn(p))}</span></span><span class="v">${esc(m.f(m.v(p)))}</span></li>`}).join('');
@@ -431,11 +447,14 @@ function renderMapUI(){
  $('#modes').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;renderMap()});
  $('#metrics').innerHTML='<span class="lbl">Variable</span>'+ORDER[camp].map(k=>`<button class="c" data-k="${k}" aria-pressed="${k===metric}">${M[k].l}</button>`).join('')+ib(metric);
  $('#metrics').querySelectorAll('button.c').forEach(b=>b.onclick=()=>{metric=b.dataset.k;renderMap()});
- $('#metrics').style.opacity=mode==='tipo'?.45:1;
+ $('#metrics').style.display=(mode==='prio'||mode==='tipo')?'none':'';
 }
-function renderMap(){renderMapUI();const m=M[metric];
- $('#mapTitle').textContent=mode==='tipo'?'Mapa de estrategia: qué tarea toca en cada zona':'Mapa de calor: '+lc(m.l);
- $('#mapSub').textContent=mode==='tipo'?'Cada zona toma el color del tipo de su puesto más cercano. Naranja es donde más rinde movilizar.':m.d;
+function renderMap(){renderMapUI();const m=M[metric],cn=camp==='A'?'la Alcaldía':'la lista de delegados';
+ const T={prio:['Dónde trabajar primero para '+cn,'<b>Cómo leer:</b> cuanto más oscuro el naranja, más rinde trabajar allí. Los números son los 10 puestos que más conviene priorizar. La prioridad suma tamaño del puesto, gente que no votó en 2023, voto del Pacto, votantes nuevos y zonas donde el ganador de 2023 fue débil, con los pesos de la sección «Puestos prioritarios».'],
+  surf:['Mapa de calor: '+lc(m.l),'<b>Cómo leer:</b> '+m.d+' Cuanto más oscuro, más alto. Entre un puesto y otro el color se estima con los puestos cercanos.'],
+  com:['Por comuna: '+lc(m.l),'<b>Cómo leer:</b> un solo color por comuna, con el total de todos sus puestos. Sirve para comparar comunas entre sí.'],
+  tipo:['Qué tarea toca en cada zona','<b>Cómo leer:</b> cada zona toma el color de la tarea de su puesto más cercano. <b style="color:#FF6A1A">Naranja</b>: movilizar (hay simpatía que no vota). <b>Lima</b>: cuidar el voto (bastión). <b>Gris azulado</b>: persuadir (votan, pero por otros). <b>Gris claro</b>: abrir (poca presencia).']}[mode];
+ $('#mapTitle').textContent=T[0];$('#mapSub').innerHTML=T[1];
  drawMap();drawRank();if(sel){const p=D.puestos.find(q=>q.id===sel);if(p)detail(p)}}
 
 /* ---------- dispersión ---------- */
@@ -492,11 +511,12 @@ function drawMesas(){
  const mm=MM[mMetric];
  $('#mMetric').innerHTML=Object.keys(MM).map(k=>`<button class="c" data-k="${k}" aria-pressed="${k===mMetric}">${MM[k].l}</button>`).join('')+ib('m_'+mMetric);
  $('#mMetric').querySelectorAll('button.c').forEach(b=>b.onclick=()=>{mMetric=b.dataset.k;drawMesas()});
+ $('#mHow').innerHTML={part:'<b>Cada cuadro es una mesa.</b> El color dice cuántas de cada 100 personas inscritas en esa mesa votaron en 2023. La cifra de la derecha es el total del puesto.',pac:'<b>Cada cuadro es una mesa.</b> El color dice cuántos de cada 100 votos válidos al Concejo fueron para el Pacto en esa mesa. En la ciudad fueron 3 de cada 100: una mesa con 6 u 8 ya es fuerte. La cifra de la derecha es el total del puesto.',vas:'<b>Cada cuadro es una mesa.</b> El color dice cuántos de cada 100 votantes de la mesa eligieron a Jonathan Vásquez en 2023. La cifra de la derecha es el total del puesto.'}[mMetric];
  const vs=D.mesas.map(mm.v).filter(v=>v!=null).sort((a,b)=>a-b),lo=vs[Math.floor(vs.length*.02)],hi=vs[Math.floor(vs.length*.98)];
  $('#mLo').textContent=mm.f(lo)+' o menos';$('#mHi').textContent=mm.f(hi)+' o más';
  const by={};D.mesas.forEach(x=>(by[x.p]=by[x.p]||[]).push(x));let h='',last='';
  D.puestos.filter(p=>by[p.id]).forEach(p=>{const g=p.z==='RURAL'?'Rural':CN[p.z];if(g!==last){h+=`<div class="cgrp">${esc(g)}</div>`;last=g}
-  const ms=by[p.id];h+=`<div class="mrow"><span class="nm" title="${esc(nice(p.n))}"><i class="sw" style="background:${TY[tipo(p)].c}"></i>${esc(nice(p.n))}</span><span class="cells">${ms.map(x=>{const v=mm.v(x);return `<i style="background:${col(v==null?null:(v-lo)/(hi-lo))}" data-t="${esc('Mesa '+x.m+' · '+mm.l+': '+mm.f(v)+' · votaron '+x.s+' de '+x.c+' · Pacto '+x.pac)}"></i>`}).join('')}</span><span class="v">${esc(mm.f(mm.agg(ms)))}</span></div>`});
+  const ms=by[p.id];h+=`<div class="mrow"><span class="nm" title="${esc(nice(p.n))}"><i class="sw" style="background:${TY[tipo(p)].c}"></i>${esc(nice(p.n))}</span><span class="cells">${ms.map(x=>{const v=mm.v(x);return `<i style="background:${col(v==null?null:(v-lo)/(hi-lo))}" data-t="${esc('Mesa '+x.m+': votaron '+x.s+' de '+x.c+' inscritos · '+x.pac+' votos Pacto de '+x.cv+' válidos al Concejo · '+x.v+' votos al ganador')}"></i>`}).join('')}</span><span class="v">${esc(mm.f(mm.agg(ms)))}</span></div>`});
  $('#mesas').innerHTML=h;
  $('#mesas').querySelectorAll('i[data-t]').forEach(c=>{c.onmousemove=e=>showTip(e,esc(c.dataset.t));c.onmouseleave=hideTip});
 }
@@ -515,9 +535,9 @@ function drawPrio(){
 function weights(){
  W={...PRE[camp]};
  $('#wts').innerHTML=Object.keys(F).map(k=>`<div><label for="w_${k}"><span>${F[k][0]} ${ib(F[k][2])}</span><b id="wv_${k}">${W[k]}</b></label><input type="range" id="w_${k}" min="0" max="100" step="5" value="${W[k]}"></div>`).join('');
- Object.keys(F).forEach(k=>$('#w_'+k).addEventListener('input',e=>{W[k]=+e.target.value;$('#wv_'+k).textContent=W[k];drawPrio()}));drawPrio();
+ Object.keys(F).forEach(k=>$('#w_'+k).addEventListener('input',e=>{W[k]=+e.target.value;$('#wv_'+k).textContent=W[k];drawPrio();if(mode==='prio')drawMap()}));drawPrio();
 }
-function setCamp(c){camp=c;$('#cA').setAttribute('aria-pressed',c==='A');$('#cL').setAttribute('aria-pressed',c==='L');metric=ORDER[c][0];mMetric=c==='A'?'part':'pac';
+function setCamp(c){camp=c;W={...PRE[c]};$('#cA').setAttribute('aria-pressed',c==='A');$('#cL').setAttribute('aria-pressed',c==='L');metric=ORDER[c][0];mMetric=c==='A'?'part':'pac';
  renderCompass();renderMap();drawTypes();drawCards();drawMesas();weights();drawRural()}
 $('#cA').onclick=()=>setCamp('A');$('#cL').onclick=()=>setCamp('L');
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;urb=D.puestos.filter(p=>p.z.startsWith('C')&&p.z!=='CARCEL');heat();setCamp('A');drawScatter();
@@ -526,4 +546,5 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;urb=D.puestos.filter(p=>p.z.st
 }
 </script>
 
-</body></html>
+</body>
+</html>
